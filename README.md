@@ -1,6 +1,6 @@
 # Bryan Thomas Portfolio
 
-Live at **[bt-93.github.io](https://bt-93.github.io)**.
+Live at **[bryanthomas31.github.io](https://bryanthomas31.github.io)**.
 
 A scroll-driven portfolio for a performance marketing lead. A particle orb opens the page, floods the screen and settles beside a board of results. Selecting a result opens the situation, my role, what I did and how it was measured, while the orb re-forms into a matching shape: a radar for the analyst routines, a ship for Royal Caribbean, a bottle for Elephant Gin.
 
