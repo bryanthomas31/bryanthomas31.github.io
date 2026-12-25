@@ -1,0 +1,17 @@
+# Bryan Thomas Portfolio
+
+Live at **[bt-93.github.io](https://bt-93.github.io)**.
+
+A scroll-driven portfolio for a performance marketing lead. A particle orb opens the page, floods the screen and settles beside a board of results. Selecting a result opens the situation, my role, what I did and how it was measured, while the orb re-forms into a matching shape: a radar for the analyst routines, a ship for Royal Caribbean, a bottle for Elephant Gin.
+
+## How it is built
+
+- One HTML file with no build step
+- Three.js (r128, from cdnjs) renders two particle sets of about 13,000 points with a custom shader. Each result shape is a morph target, and each shape has its own animation in the vertex shader
+- Every section reserves free space for the orb, so it never sits behind text
+- The transition from the hero to the results plays out in full at its own pace, however fast you scroll. A click, a tap or Esc skips it
+- Falls back to a static page on small screens, without WebGL, and when reduced motion is on
+
+## Notes
+
+Client names are anonymised except where I worked in-house. Numbers are the ones I can stand behind, with how each was measured shown on the page.

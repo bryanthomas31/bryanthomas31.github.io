@@ -1,0 +1,846 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bryan Thomas Portfolio</title>
+<style>body{margin:0;font-size:14px;font-family:system-ui,-apple-system,sans-serif}[hidden]{display:none!important}img{max-width:100%}</style>
+<meta name="description" content="Bryan Thomas, Head of Performance Marketing &amp; AI in Berlin. Ten years of paid media results, with the situation, role and measurement behind each one.">
+<meta property="og:title" content="Bryan Thomas Portfolio">
+<meta property="og:description" content="Ten years in paid media, judged by what it returned.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bt-93.github.io/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one fixed WebGL canvas behind everything. The hero orb sits beside the intro, floods the screen, the page turns light and the orb settles on the right of a results board. Choosing a result re-forms the orb into that result's shape. Then how I work, a pinned career rewind and contact. */
+:root{
+  --bg:#04050A; --surface:#0A0E15; --rule:#1B2432; --ink:#EAF2FA; --ink2:#8EA0B4;
+  --accent:#8FD3FF; --warm:#FFD7A8; --navbg:#04050Acc; --panelbg:#0A0E15f2; color-scheme:dark;
+  --serif:'Newsreader',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+html.lt{--bg:#F3F5F8;--surface:#FFFFFF;--rule:#D4DAE3;--ink:#0A1020;--ink2:#566275;--accent:#1F5FCF;--warm:#A85A12;--navbg:#F3F5F8d9;--panelbg:#FFFFFFf5;color-scheme:light}
+*{box-sizing:border-box}
+html.playing{scroll-behavior:auto!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:color .5s;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+#bg{position:fixed;inset:0;z-index:-1;background:var(--bg)}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;display:none}
+.gl #gl{display:block}
+.page{position:relative;z-index:2}
+.prog{position:fixed;left:0;top:0;bottom:0;width:2px;z-index:25;background:#ffffff0a}
+.prog i{display:block;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-block:14px}
+.brand{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:-.01em}
+.nav nav{display:flex;gap:6px 22px;flex-wrap:wrap}
+.nav nav a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);transition:color .25s;padding:6px 0}
+.nav nav a:hover,.nav nav a.act{color:var(--ink)}
+.nav nav a i{font-style:normal;color:var(--accent);margin-right:6px}
+
+/* hero */
+.stage{position:relative;height:clamp(680px,92vh,860px);overflow:hidden;border-bottom:1px solid var(--rule)}
+.corner{position:absolute;z-index:2;pointer-events:none}
+.corner.bl{left:max(16px,env(safe-area-inset-left,0px));bottom:16px}
+.corner.br{right:max(16px,env(safe-area-inset-right,0px));bottom:16px}
+.cue i{display:inline-block;font-style:normal;margin-left:8px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.intro{position:absolute;z-index:2;left:0;right:0;top:0;pointer-events:none}
+.intro .in{padding-top:44px}
+.txt{max-width:760px}
+.intro h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.6vw,80px);line-height:1;letter-spacing:-.025em;margin:14px 0 0;max-width:11em;text-wrap:balance}
+.intro h1 em{font-style:italic;color:var(--accent)}
+.intro p{margin:20px 0 0;max-width:34em;color:var(--ink2);font-size:clamp(15px,1.3vw,17px)}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);max-width:680px}
+.proof div{min-width:0}
+.proof dt{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,34px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.proof dd{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--ink2)}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);pointer-events:auto}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.w{display:inline-block;animation:wordin 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wordin{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@media (min-width:1000px){.gl .txt{max-width:min(620px,50%)}.gl .intro h1{font-size:clamp(40px,4.6vw,72px)}.gl .proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage:not(.gl){height:auto;padding-bottom:48px}
+.stage:not(.gl) .corner{display:none}
+.stage:not(.gl) .intro{position:static}
+
+/* flip */
+.flip{display:none}
+.gl .flip{display:block;height:200vh;overflow-x:clip}
+.gl .flip .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.fl{margin:0;width:fit-content;max-width:100%;transform-origin:0 50%;font-family:var(--serif);font-weight:300;font-size:clamp(36px,6.4vw,92px);line-height:1.02;letter-spacing:-.025em;text-shadow:0 0 36px #04050A,0 0 12px #04050A;opacity:0;will-change:opacity,transform}
+.fl span{display:block}
+.fl span+span{font-style:italic;color:var(--accent)}
+
+/* results board */
+.board{position:relative;padding-block:96px 120px;border-bottom:1px solid var(--rule)}
+.bcol{max-width:1240px;margin:0 auto}
+.bh h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.025em;margin:10px 0 0;text-wrap:balance}
+.bh p{margin:14px 0 0;max-width:36em;color:var(--ink2)}
+.cards-wrap{max-width:100%}
+@media (min-width:1000px){.gl .cards-wrap,.gl .bh{max-width:62%}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.chip{min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:99px;background:transparent;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.chip:hover{color:var(--ink);border-color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.glab{margin:36px 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-align:left;padding:18px 18px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s,opacity .3s}
+.card:hover,.card:focus-visible,.card.hot{border-color:var(--warm);box-shadow:0 10px 30px -18px var(--warm);transform:translateY(-2px)}
+.card.ai:hover,.card.ai:focus-visible,.card.ai.hot{border-color:var(--accent);box-shadow:0 10px 30px -18px var(--accent)}
+.card.sel{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+.card.ai.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+.card.ai .k{color:var(--accent)}
+.card .n{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1.05;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card.lg .n{font-size:clamp(48px,5vw,64px)}
+.card.ai .n{font-size:30px}
+.card .m{font-weight:500;line-height:1.35}
+.card .c{margin-top:auto;padding-top:12px;font-size:14px;color:var(--ink2)}
+.card .ch{font-family:var(--mono);font-size:11px;color:var(--ink2);letter-spacing:.02em}
+.card .go{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:13px;color:var(--ink2);transition:transform .25s}
+.card:hover .go{transform:translateX(3px);color:var(--ink)}
+.gl .card:hover .go,.gl .card:focus-visible .go{opacity:0}
+@media (min-width:760px){.grid.pf .card.lg{min-height:230px}}
+.card[hidden],.glab[hidden],.grid[hidden]{display:none}
+
+/* detail panel */
+.panel{position:fixed;z-index:26;top:calc(env(safe-area-inset-top,0px) + 68px);max-height:calc(100vh - 92px);left:max(16px,env(safe-area-inset-left,0px));width:min(500px,calc(100% - 32px));background:var(--panelbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:12px;padding:28px;overflow:auto;transform:translateX(calc(-100% - 40px));opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s,visibility 0s .7s;box-shadow:0 30px 80px -40px #0008}
+.panel.open{transform:none;opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.stg{position:fixed;z-index:25;left:0;top:0;width:0;height:0;border-radius:12px;background:radial-gradient(120% 90% at 50% 45%,#121a2e,#05080f 70%);border:1px solid #ffffff14;box-shadow:0 30px 80px -40px #0008;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility 0s .45s}
+.stg.on{opacity:1;visibility:visible;transition:opacity .6s .2s}
+.panel .pn{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;letter-spacing:-.03em;margin:12px 0 2px;color:var(--warm);font-variant-numeric:tabular-nums}
+#pTag{color:var(--warm)}
+.panel.aip .pn,.panel.aip #pTag{color:var(--accent)}
+.panel h2{font-family:var(--sans);font-weight:500;font-size:20px;line-height:1.3;margin:0 0 4px;padding-right:48px}
+.panel .who{margin:0 0 20px;color:var(--ink2);font-size:14px}
+.panel dl{margin:0;display:grid;gap:16px}
+.panel dl>div{padding-top:14px;border-top:1px solid var(--rule)}
+.panel dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.panel dd{margin:4px 0 0}
+.panel dd b{font-weight:500}
+.role{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:1px 9px;margin-right:8px;color:var(--warm)}
+.aip .role{color:var(--accent)}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.close:hover{border-color:var(--ink2)}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:6px;border-top:1px solid var(--rule)}
+.back{margin:0;padding:0;border:0;background:none;color:var(--ink2);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.back:hover{color:var(--ink)}
+@media (max-width:720px){.panel{top:auto;bottom:0;right:max(16px,env(safe-area-inset-right,0px));width:auto;height:72vh;max-height:none;transform:translateY(calc(100% + 40px));border-radius:12px 12px 0 0}.panel.open{transform:none}.panel .pn{font-size:48px}}
+
+/* chapters */
+.chap{border-bottom:1px solid var(--rule);padding-block:96px}
+.chap .in{display:flex;flex-wrap:wrap;gap:40px 64px}
+.side{flex:1 1 200px;max-width:260px;min-width:0}
+@media(min-width:900px){.side{position:sticky;top:90px;align-self:flex-start}}
+.side h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 0}
+.body{flex:3 1 520px;min-width:0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 40px}
+.how h3{margin:0;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em}
+.how p{margin:8px 0 0;color:var(--ink2)}
+.how .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.job{padding-block:32px;border-top:1px solid var(--rule)}
+.jh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.jh h3{margin:0;font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.01em}
+.job .about{margin:6px 0 0;color:var(--ink2)}
+.job .rl{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.job .rl b{font-weight:500}
+.job ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);display:grid;gap:6px;font-size:15px}
+.cur{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 9px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:14px;border:1px solid var(--rule);border-radius:99px;padding:5px 13px;color:var(--ink2)}
+.xp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.xp h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0;font-weight:400}
+.xp p{margin:12px 0 0;color:var(--ink2)}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:-.03em;margin:0}
+.big em{font-style:italic;color:var(--accent)}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border:1px solid var(--rule);border-radius:99px;background:var(--surface);color:var(--ink);font:inherit;font-weight:500;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
+.btn:hover{border-color:var(--accent);box-shadow:0 0 28px -8px var(--accent);transform:translateY(-2px)}
+footer{padding-block:32px}
+/* career rewind */
+.exp{position:relative;border-bottom:1px solid var(--rule)}
+.exp .pin{padding-block:96px}
+.gl .exp{height:520vh}
+.gl .exp .pin{position:sticky;top:0;height:100vh;padding-block:0;display:flex;align-items:center}
+.pin .in{width:100%}
+.stops{margin-top:20px;max-width:580px}
+.gl .stops{position:relative;height:420px}
+.gl .stop{position:absolute;left:0;right:0;top:0;padding:0;border:0;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;pointer-events:none}
+.gl .stop.on{opacity:1;transform:none;pointer-events:auto}
+.yrs{display:none;list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+.gl .yrs{display:flex;gap:20px;margin-top:24px}
+.yrs li{transition:color .4s}.yrs li.on{color:var(--accent)}
+@supports (animation-timeline:view()){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (max-width:560px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.card .n{font-size:40px}.card.lg .n{font-size:48px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head><body>
+
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+<div class="page">
+<header class="nav wrap"><div class="in">
+  <a class="brand" href="#top">Bryan Thomas</a>
+  <nav aria-label="Chapters" id="chnav"><a href="#results"><i>1</i>Results</a><a href="#c2"><i>2</i>How I work</a><a href="#c3"><i>3</i>Experience</a><a href="#c4"><i>4</i>Contact</a></nav>
+</div></header>
+
+<section class="stage" id="c1" aria-label="Introduction">
+  <div class="intro wrap"><div class="in"><div class="txt" id="txt">
+    <div class="mono" id="top">Berlin · Open to senior roles</div>
+    <h1 id="h1">Ten years of performance marketing, <em>measured in results.</em></h1>
+    <p>Head of Performance Marketing &amp; AI at FRASER. I run paid media for brands in banking, publishing, consumer goods and travel, and lead the agency's AI adoption.</p>
+    <dl class="proof" aria-label="Headline results">
+      <div><dt>−41%</dt><dd>Customer acquisition cost, Elephant Gin</dd></div>
+      <div><dt>10x</dt><dd>Registrations for a Swiss publisher group</dd></div>
+      <div><dt>−70%</dt><dd>Cost per quality visit, leading Swiss bank</dd></div>
+      <div><dt>CHF 3.5M</dt><dd>Media budgets planned for a publisher group</dd></div>
+    </dl>
+    <a class="more" href="#results" id="moreLink">See all results <span aria-hidden="true">↓</span></a>
+  </div></div></div>
+  <div class="corner bl mono cue">Scroll for the results<i>↓</i></div>
+  <div class="corner br mono">52.5200° N · 13.4050° E</div>
+</section>
+
+<section class="flip" id="cf" aria-hidden="true"><div class="pin wrap"><div class="in"><p class="fl" id="fl"><span>Ten years in paid media.</span><span>Judged by what it returned.</span></p></div></div></section>
+
+<section class="board wrap" id="results" aria-labelledby="bTitle">
+  <div class="bcol">
+    <div class="bh">
+      <div class="mono">Ch. 1 · Results</div>
+      <h2 id="bTitle">What the work returned</h2>
+      <p>Performance first, then the AI tools that support it. Select a result to see the situation, my role, what I did and how it was measured.</p>
+    </div>
+    <div class="cards-wrap">
+      <div class="chips" role="group" aria-label="Filter results" id="chips"></div>
+      <div class="glab" id="labPF"><span class="mono">Performance marketing</span><span class="mono" id="cntPF"></span></div>
+      <div class="grid pf" id="gridPF"></div>
+      <div class="glab" id="labAI"><span class="mono">AI and operations</span><span class="mono" id="cntAI"></span></div>
+      <div class="grid ai" id="gridAI"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stg" id="stg" aria-hidden="true"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="pTitle" inert>
+  <button class="close" id="close" type="button" aria-label="Close result">✕</button>
+  <div class="mono" id="pTag"></div>
+  <div class="pn" id="pNum"></div>
+  <h2 id="pTitle"></h2>
+  <p class="who" id="pWho"></p>
+  <dl id="pDl"></dl>
+  <div class="pnav"><button class="back" id="pPrev" type="button">← Previous</button><span class="mono" id="pCount"></span><button class="back" id="pNext" type="button">Next →</button></div>
+</aside>
+
+<section class="chap wrap" id="c2"><div class="in">
+  <div class="side rv"><div class="mono">Ch. 2</div><h2>How I work, beyond campaigns</h2></div>
+  <div class="body"><div class="how rv">
+    <div><div class="tag">Leadership</div><h3>Running a department</h3><p>I lead FRASER's performance department, its P&amp;L and a team of two, and report to the CEO.</p></div>
+    <div><div class="tag">Planning</div><h3>Budgets and plans</h3><p>CHF 3.5M in media planned across a publisher group's titles, a EUR 1.5M+ two-market brand plan for 2027, and bank campaigns of up to about CHF 1M each.</p></div>
+    <div><div class="tag">Measurement</div><h3>Proving what worked</h3><p>Brand lift studies on Meta and Teads, Kantar brand lift built into plans, and channel-level cost analysis that decides where the money goes next.</p></div>
+    <div><div class="tag">Team and business</div><h3>Building the team</h3><p>Led FRASER's strategic repitch, mentored a Senior Paid Social Manager, wrote onboarding documentation and led a senior hire.</p></div>
+    <div><div class="tag">AI adoption</div><h3>Making a small team work bigger</h3><p>I lead the agency's AI programme. Since June 2026 I have built ten internal tools, mostly in Claude Code, and six are live.</p></div>
+    <div><div class="tag">Markets</div><h3>Across languages and regions</h3><p>Campaigns and plans across Switzerland, Germany, Italy, the UK and the Middle East, in English, German, French and Italian.</p></div>
+  </div></div>
+</div></section>
+
+<section class="exp" id="c3">
+  <div class="pin wrap"><div class="in">
+    <div class="mono">Ch. 3 · Experience · scroll to rewind, latest first</div>
+    <div class="stops" id="stops">
+      <article class="stop job"><div class="jh"><h3>FRASER</h3><span class="mono">Berlin · 2026 – now</span></div>
+        <div class="rl"><b>Head of Performance Marketing &amp; AI</b><span class="cur">Current</span></div>
+        <ul><li>Lead the department, its P&amp;L and a team of two, and the agency's AI programme. Report to the CEO.</li><li>Brand lift across four titles for a Swiss publisher group, an 11-country audit for a global kitchenware brand, and an approved 2027 plan for a European consumer brand.</li></ul></article>
+      <article class="stop job"><div class="jh"><h3>FRASER</h3><span class="mono">Zurich · 2024 – 2025</span></div>
+        <div class="rl"><b>Senior Digital Campaign Manager</b></div>
+        <ul><li>Performance lead embedded in a leading Swiss bank's digital team, on campaigns of up to about CHF 1M each.</li><li>Turned a campaign 18% behind KPI into one 5% above it, and cut cost per quality visit 70% in a four-month test.</li></ul></article>
+      <article class="stop job"><div class="jh"><h3>Elephant Gin</h3><span class="mono">Berlin · 2021 – 2023</span></div>
+        <p class="about">Premium D2C spirits brand selling in Germany and the UK.</p>
+        <div class="rl"><b>Senior Performance Marketing Manager</b><span class="mono">Promoted 2023</span></div>
+        <ul><li>Full-funnel performance across Meta and Google, plus the Amazon stores in the UK and Germany.</li><li>On Meta, revenue +30%, CAC −41% and orders +44% on 15% less spend year on year.</li></ul></article>
+      <article class="stop job"><div class="jh"><h3>Royal Caribbean Cruises</h3><span class="mono">Dubai · 2019 – 2021</span></div>
+        <div class="rl"><b>Digital Marketing Executive</b></div>
+        <ul><li>Four cruise brands across nine countries on about USD 650k a year.</li><li>Site visits up 250% in 12 months.</li></ul></article>
+      <article class="stop job"><div class="jh"><h3>Polypack</h3><span class="mono">Sharjah · 2013 – 2017</span></div>
+        <div class="rl"><b>Digital Marketing &amp; Business Development</b></div>
+        <ul><li>Set up the company's website, search ads and social presence.</li></ul></article>
+    </div>
+    <ol class="yrs" id="yrs" aria-hidden="true"><li>2026</li><li>2024</li><li>2021</li><li>2019</li><li>2013</li></ol>
+  </div></div>
+</section>
+<section class="chap wrap" id="c3b"><div class="in">
+  <div class="side rv"><div class="mono">Ch. 3 · More</div><h2>Beyond the roles</h2></div>
+  <div class="body">
+    <div class="xp rv">
+      <div><h3>Also built</h3><div class="tags"><span>Media planning app</span><span>FRASER Design System</span><span>Brand deck and document skill</span><span>Figma asset export plugin</span><span>Morning Brief agent</span><span>GA4 funnel audits</span></div></div>
+      <div><h3>Expertise</h3><div class="tags"><span>Full-funnel planning</span><span>Paid Social</span><span>SEA</span><span>Programmatic</span><span>Multi-market campaigns</span><span>Audits &amp; roadmaps</span><span>Brand lift measurement</span><span>Agent design</span><span>Team leadership</span></div></div>
+      <div><h3>Education</h3><p>MSc Digital Marketing, Harbour.Space University, Barcelona<br>BCom Marketing, St. Joseph's College of Commerce, Bangalore</p></div>
+      <div><h3>Certifications</h3><p>Google Ads (Search, Display, Apps), Advanced Google Analytics, Google Tag Manager, SEMrush, StackAdapt Programmatic, IBM Enterprise Design Thinking</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="chap wrap" id="c4" style="border-bottom:0"><div class="in">
+  <div class="side rv"><div class="mono">Ch. 4</div><h2>Contact</h2></div>
+  <div class="body rv">
+    <p class="big">Let's build something <em>that compounds.</em></p>
+    <p style="max-width:34em;color:var(--ink2);margin:24px 0 0">Open to senior performance marketing roles across Europe and the Middle East.</p>
+    <div class="contact" id="contactRow">
+      <a class="btn" href="https://www.linkedin.com/in/bryanmthomas/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</div></section>
+<footer class="wrap"><div class="in mono">© 2026 Bryan Thomas · Built in Berlin</div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+/* results: performance first. shape = which particle formation the orb takes when this result is chosen */
+var R=[
+ {id:'gin',g:'pf',k:'Efficiency',big:1,n:'−41%',m:'customer acquisition cost',c:'Elephant Gin, in-house',y:'2021–23',ch:'Meta · Google',shape:5,
+  role:['Led','Senior Performance Marketing Manager, owning full-funnel strategy.'],
+  sit:'A premium D2C spirits brand selling in Germany and the UK, right after the iOS 14 tracking changes.',
+  did:'Owned full-funnel strategy on EUR 100k+ quarterly budgets, ran constant creative and media testing on Meta, and managed the Google Ads agency.',
+  res:'On Meta, revenue <b>+30%</b>, CAC <b>−41%</b> and orders <b>+44%</b> on 15% less spend year on year. On Google, CPA <b>−22%</b> and revenue <b>+18%</b> on 11% less spend.',
+  meas:'Year-on-year comparison of Meta and Google results.',scope:'EUR 100k+ a quarter · Germany and UK · Meta, Google Search, Shopping and Display'},
+ {id:'reg',g:'pf',k:'Growth',big:1,n:'10x',m:'Google registrations',c:'Swiss publisher group',y:'2026',ch:'Performance Max · Search',shape:2,
+  role:['Led','Rebuilt the campaign, with a colleague on the landing page.'],
+  sit:'A regional registration campaign for the publisher group in spring 2026.',
+  did:'Rebuilt it around a single message and an on-page form, built the landing page with a colleague, and moved spend into Performance Max and non-brand Search.',
+  res:'<b>10x Google registrations</b> at <b>96% lower cost per registration</b>. 87% of registrations came from 43% of the budget, with 1,538 unique registrants.',
+  scope:'Google Performance Max and non-brand Search · on-page registration form'},
+ {id:'bank70',g:'pf',k:'Efficiency',big:1,n:'−70%',m:'cost per quality visit',c:'Leading Swiss bank',y:'2025',ch:'Meta · Snapchat',shape:1,
+  role:['Led','Ran the channel analysis and wrote the executive summary.'],
+  sit:'A four-month acquisition test comparing two product offers, with Meta as the main channel.',
+  did:'Analysed cost per engagement by channel, dropped Snapchat, rebalanced Meta and wrote the executive summary.',
+  res:'Cost per engagement <b>−40%</b> and cost per quality visit <b>−70%</b>.',
+  meas:'Cost per engagement and cost per quality visit, compared by channel across the test.',scope:'Four-month test · two product offers'},
+ {id:'recall',g:'pf',k:'Brand',n:'+20%',m:'ad recall across four titles',c:'Swiss publisher group',y:'2025–26',ch:'Meta · Teads',shape:3,
+  role:['Led','Planned the channels and measurement, and presented the case study to the client.'],
+  sit:'The group wanted one awareness campaign across four of its brands and regions, run without its incumbent agencies.',
+  did:'Planned the channels and measurement, set up Meta and Teads brand lift studies, and presented the case study to the client.',
+  res:'Awareness up to <b>+16.8%</b> on Meta. On Teads, awareness <b>+17%</b> and ad recall <b>+20%</b>. Further campaigns for the same client followed.',
+  meas:'Meta and Teads brand lift studies.',scope:'Four brands and regions'},
+ {id:'turn',g:'pf',k:'Efficiency',n:'+5%',m:'above KPI, from 18% behind',c:'Leading Swiss bank',y:'2024',ch:'Paid social',shape:4,
+  role:['Led','Took over the campaign in its second month.'],
+  sit:'I took over an entrepreneurs campaign in its second month. It was 18% behind its quality-visit KPI and 17% underspent.',
+  did:'Reallocated budget and shut down the underperforming ad sets.',
+  res:'Finished <b>5% above KPI</b>, with cost per quality visit <b>17% below target</b> and the budget almost fully used.',
+  meas:'Quality visits and cost per quality visit against the campaign targets.',scope:'Business-banking campaign for entrepreneurs'},
+ {id:'plan27',g:'pf',k:'Planning',n:'EUR 1.5M+',m:'two-market brand plan, approved',c:'European consumer brand',y:'2026',ch:'YouTube · Meta · Amazon DSP · Teads',shape:7,
+  role:['Led','Wrote the strategy, built the plan and negotiated the fee.'],
+  sit:'A two-market brand campaign for Germany and Italy across YouTube, Meta, Amazon DSP, Teads and a Spotify test.',
+  did:'Wrote the channel strategy around mental availability and two category entry points per market, built the plan with Kantar brand lift, and negotiated the fee.',
+  res:'The client approved the plan and the fee, and called the plan <b>“sharp and clearly argued”</b>.',
+  meas:'Kantar brand lift is built into the plan.',scope:'Germany and Italy · 2027 media plan'},
+ {id:'audit',g:'pf',k:'Planning',n:'14',m:'markets of strategy work after an 11-country audit',c:'Global premium kitchenware brand',y:'2026',ch:'Paid media audit',shape:0,
+  role:['Led','Coordinated two freelancers and presented to the board.'],
+  sit:'The brand wanted one clear view of its paid media across 11 countries.',
+  did:'Coordinated two freelancers, went deep on Germany and the USA (about 60% of spend), and presented three board-level levers.',
+  res:'It did not become a media mandate, because the client keeps an agency in each country. It did lead to ongoing digital strategy and production planning across <b>14 markets</b>.',
+  scope:'11 countries · 13 ad accounts'},
+ {id:'plan35',g:'pf',k:'Planning',n:'CHF 3.5M',m:'media budgets planned',c:'Swiss publisher group',y:'',ch:'German and French Switzerland',shape:4,
+  role:['Led','Planned the media budgets.'],
+  sit:'A publisher group with titles in both German- and French-speaking Switzerland.',
+  did:'Planned media budgets across the group\'s titles in both language regions.',
+  res:'<b>CHF 3.5M</b> in media budgets planned.',scope:'Several titles · two language regions'},
+ {id:'rc',g:'pf',k:'Growth',n:'+250%',m:'site visits in 12 months',c:'Royal Caribbean Cruises',y:'2019–21',ch:'Google Ads · retargeting',shape:6,
+  role:['Owned','Digital Marketing Executive for the Middle East.'],
+  sit:'Digital marketing for four cruise brands across nine countries.',
+  did:'Ran multi-brand Google Ads and retargeting on about USD 650k a year, and automated executive reporting in Google Data Studio.',
+  res:'Site visits up <b>250%</b> in 12 months.',scope:'Four brands · nine countries · about USD 650k a year'},
+ {id:'frames',g:'ai',k:'AI · Production',n:'≈2,350',m:'localised frames in under 25 hours',c:'Global kitchenware brand',y:'2026',ch:'Claude · Figma',shape:3,
+  role:['Built','Designed and built the pipeline.'],
+  sit:'A Black Friday campaign needed every ad in 14 languages. Designers rebuilt each frame by hand.',
+  did:'A Claude and Figma pipeline: designers make English masters and Claude builds every language version in the same file, with line-break and sizing rules, channel safe zones and a visual review that logs every change.',
+  res:'About <b>2,350 frames</b> in 14 languages from 168 English masters, in under 25 hours including setup.',scope:'14 languages · Meta and Pinterest'},
+ {id:'bot',g:'ai',k:'AI · Performance',n:'4',m:'always-on analyst routines in Slack',c:'FRASER',y:'Live since Jun 2026',ch:'Google · Meta · Microsoft · GA4',shape:1,
+  role:['Built','Designed and built it for the performance team.'],
+  sit:'Paid media was watched by hand, so stalls and anomalies were caught late.',
+  did:'A Slack analyst with a Monday briefing, a daily pulse that posts only when something is off, anomaly alerts and on-demand questions, with report decks on request.',
+  res:'Campaigns are watched around the clock and problems are flagged early.',scope:'Google Ads, Meta, Microsoft Ads and GA4'},
+ {id:'time',g:'ai',k:'AI · Operations',n:'Agency-wide',m:'timesheets that draft themselves',c:'FRASER',y:'Since Oct 2026',ch:'Claude plugin',shape:4,
+  role:['Built','Designed and built the plugin.'],
+  sit:'Manual timesheets were tedious, late and inaccurate, which affects billing.',
+  did:'Drafts each person\'s timesheet from computer activity, Slack, calendar and booking history. Nothing is saved until they approve it, and activity data stays on their own machine.',
+  res:'Released to the whole agency in October 2026. People now review and approve instead of filling in.',scope:'Every FRASER employee'},
+ {id:'migr',g:'ai',k:'AI · Strategy',n:'Whole agency',m:'moved to Claude',c:'FRASER',y:'Jun 2026',ch:'Rollout · training',shape:0,
+  role:['Led','Led the platform decision and the rollout.'],
+  sit:'FRASER ran AI through a reseller layer, with slower features, weaker integrations and an indirect privacy setup.',
+  did:'Led the move to Claude as the main AI platform, with access for every employee, an interactive onboarding, training paths and a knowledge base.',
+  res:'The whole agency moved over and the old platform was switched off on 11 June 2026. It is the base for every tool listed here.',scope:'Every FRASER employee'}
+];
+var FILTERS=['All','Efficiency','Growth','Brand','Planning','AI'];
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var narrow=window.matchMedia('(max-width: 639px)').matches;
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function sm(a,b,x){x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}
+function ease(x){return 1-Math.pow(1-x,3)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* headline reveal */
+(function(){
+  if(reduce)return;var h=document.getElementById('h1'),d=0;
+  (function split(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){
+      if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}
+      var s=document.createElement('span');s.className='w';s.textContent=w;s.style.animationDelay=(.25+d++*.08)+'s';f.appendChild(s)});c.replaceWith(f)}
+    else split(c)})})(h);
+})();
+
+/* ---------- results board ---------- */
+var gridPF=document.getElementById('gridPF'),gridAI=document.getElementById('gridAI'),chips=document.getElementById('chips');
+var panel=document.getElementById('panel'),closeBtn=document.getElementById('close');
+var openI=-1,hovI=-1,lastFocus=null,filter='All';
+R.forEach(function(r,i){
+  var b=document.createElement('button');b.type='button';b.className='card '+r.g+(r.big?' lg':'');b.dataset.i=i;
+  b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML='<span class="k">'+esc(r.k)+'</span><span class="go" aria-hidden="true">→</span><span class="n">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="c">'+esc(r.c)+(r.y?' · '+esc(r.y):'')+'</span><span class="ch">'+esc(r.ch)+'</span>';
+  b.addEventListener('click',function(){openR(i,b)});
+  b.addEventListener('mouseenter',function(){hovI=i});b.addEventListener('mouseleave',function(){if(hovI===i)hovI=-1});
+  b.addEventListener('focus',function(){hovI=i});b.addEventListener('blur',function(){if(hovI===i)hovI=-1});
+  (r.g==='ai'?gridAI:gridPF).appendChild(b);r.el=b;
+});
+FILTERS.forEach(function(f){
+  var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=f;c.setAttribute('aria-pressed',f==='All'?'true':'false');
+  c.addEventListener('click',function(){setFilter(f)});chips.appendChild(c);
+});
+function inF(r){return filter==='All'||(filter==='AI'?r.g==='ai':(r.g==='pf'&&r.k===filter))}
+function visible(){return R.map(function(r,i){return i}).filter(function(i){return inF(R[i])})}
+function setFilter(f){
+  filter=f;Array.prototype.forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c.textContent===f?'true':'false')});
+  var np=0,na=0;R.forEach(function(r){var v=inF(r);r.el.hidden=!v;if(v){if(r.g==='ai')na++;else np++}});
+  document.getElementById('cntPF').textContent=np+(np===1?' result':' results');document.getElementById('cntAI').textContent=na+(na===1?' tool':' tools');
+  document.getElementById('labAI').hidden=gridAI.hidden=na===0;
+  document.getElementById('labPF').hidden=gridPF.hidden=np===0;
+  if(openI>=0&&!inF(R[openI]))closeR(false);
+}
+setFilter('All');
+function row(label,html){return '<div><dt>'+label+'</dt><dd>'+html+'</dd></div>'}
+function openR(i,btn){
+  var r=R[i];openI=i;if(btn)lastFocus=btn;
+  R.forEach(function(x,j){x.el.classList.toggle('sel',j===i)});
+  document.getElementById('pTag').textContent=r.k+(r.y?' · '+r.y:'');
+  document.getElementById('pNum').textContent=r.n;
+  document.getElementById('pTitle').textContent=r.m.charAt(0).toUpperCase()+r.m.slice(1);
+  document.getElementById('pWho').textContent=r.c+' · '+r.ch;
+  var h=row('My role','<span class="role">'+esc(r.role[0])+'</span>'+esc(r.role[1]))+row('Situation',esc(r.sit))+row('What I did',esc(r.did))+row('Result',r.res);
+  if(r.meas)h+=row('How it was measured',esc(r.meas));
+  if(r.scope)h+=row('Scope',esc(r.scope));
+  document.getElementById('pDl').innerHTML=h;
+  panel.classList.toggle('aip',r.g==='ai');
+  var v=visible();document.getElementById('pCount').textContent=(v.indexOf(i)+1)+' / '+v.length;
+  panel.scrollTop=0;panel.removeAttribute('inert');panel.classList.add('open');
+  setTimeout(function(){closeBtn.focus({preventScroll:true})},60);
+}
+function closeR(focus){
+  openI=-1;R.forEach(function(x){x.el.classList.remove('sel')});
+  panel.classList.remove('open');panel.setAttribute('inert','');
+  if(focus&&lastFocus)lastFocus.focus({preventScroll:true});
+}
+function step(d){var v=visible(),p=v.indexOf(openI);if(p<0)return;var n=v[(p+d+v.length)%v.length];openR(n,R[n].el)}
+closeBtn.addEventListener('click',function(){closeR(true)});
+document.getElementById('pPrev').addEventListener('click',function(){step(-1)});
+document.getElementById('pNext').addEventListener('click',function(){step(1)});
+document.addEventListener('keydown',function(e){
+  if(openI<0)return;
+  if(e.key==='Escape')closeR(true);
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+
+/* scroll chrome: progress line and active chapter; the panel closes once the board scrolls away */
+var bar=document.getElementById('progBar'),links=document.querySelectorAll('#chnav a');
+var stage=document.getElementById('c1'),board=document.getElementById('results'),exp=document.getElementById('c3'),c4=document.getElementById('c4'),flipEl=document.getElementById('cf'),flEl=document.getElementById('fl'),canvas=document.getElementById('gl');
+var stopEls=document.querySelectorAll('.stop'),yrEls=document.querySelectorAll('#yrs li'),curStop=-1;
+function setStop(i){if(i===curStop)return;curStop=i;stopEls.forEach(function(e,k){e.classList.toggle('on',k===i)});yrEls.forEach(function(e,k){e.classList.toggle('on',k===i)})}
+function chrome(){
+  var vh=innerHeight,doc=document.documentElement;
+  bar.style.transform='scaleY('+cl(scrollY/Math.max(1,doc.scrollHeight-vh),0,1).toFixed(4)+')';
+  var act=-1;['results','c2','c3','c4'].forEach(function(id,i){if(document.getElementById(id).getBoundingClientRect().top<vh*.4)act=i});
+  links.forEach(function(a,i){a.classList.toggle('act',i===act)});
+  if(openI>=0){var rb=board.getBoundingClientRect();if(rb.bottom<vh*.25||rb.top>vh*.85)closeR(false)}
+}
+addEventListener('scroll',chrome,{passive:true});chrome();
+
+/* ---------- WebGL ---------- */
+var ok=false;
+try{if(window.THREE&&!narrow){var tc=document.createElement('canvas');ok=!!(tc.getContext('webgl')||tc.getContext('experimental-webgl'))}}catch(e){ok=false}
+if(!ok)return;
+document.documentElement.classList.add('gl');stage.classList.add('gl');document.querySelector('.page').classList.add('gl');
+/* autoplay: scrolling down into the transition plays it out in full at its own pace, whatever the scroll speed.
+   Input is held for the ~3s it runs; a click or Esc skips to the board. Nav links jump straight past it. */
+var flipPlay=null,flipDone=false,navSkip=0,lastY=scrollY;
+function flipStart(){return flipEl.offsetTop-innerHeight*.75}
+function boardTop(){return board.getBoundingClientRect().top+scrollY-64}
+function jump(y){window.scrollTo({top:y,left:0,behavior:'instant'})}
+function blockIn(e){if(flipPlay)e.preventDefault()}
+function skipKey(e){if(!flipPlay)return;if(e.key==='Escape'||e.key==='Enter'){flipEnd(true);return}
+  if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)>=0)e.preventDefault()}
+function flipEnd(skip){if(!flipPlay)return;var b=flipPlay.b;flipPlay=null;flipDone=true;jump(b);lastY=scrollY;document.documentElement.classList.remove('playing')}
+function flipGo(){
+  if(flipPlay||reduce)return;
+  var a=flipStart(),pin=flipEl.offsetTop,b=boardTop();if(b<=a)return;
+  document.documentElement.classList.add('playing');jump(a);
+  /* line rises in, holds so it can be read, then the flood and the board */
+  var seg=[[a,pin,900,'o'],[pin,pin,700,'h'],[pin,b,2000,'io']],t0=performance.now();
+  flipPlay={b:b};
+  (function tick(now){
+    if(!flipPlay)return;
+    var t=now-t0,i=0;while(i<seg.length&&t>seg[i][2]){t-=seg[i][2];i++}
+    if(i>=seg.length){flipEnd(false);return}
+    var g=seg[i],k=t/g[2],e=g[3]==='o'?1-Math.pow(1-k,3):g[3]==='io'?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):0;
+    jump(g[0]+(g[1]-g[0])*e);lastY=scrollY;requestAnimationFrame(tick);
+  })(t0);
+}
+addEventListener('wheel',blockIn,{passive:false});addEventListener('touchmove',blockIn,{passive:false});
+addEventListener('keydown',skipKey);addEventListener('pointerdown',function(){if(flipPlay)flipEnd(true)});
+document.querySelectorAll('#chnav a').forEach(function(a){a.addEventListener('click',function(){navSkip=performance.now()+2500})});
+addEventListener('scroll',function(){
+  var y=scrollY,a=flipStart();
+  if(!flipPlay){
+    if(y<a-40)flipDone=false;
+    else if(!flipDone&&lastY<a&&y>=a&&performance.now()>navSkip)flipGo();
+  }
+  lastY=scrollY;
+},{passive:true});
+document.getElementById('moreLink').addEventListener('click',function(e){e.preventDefault();if(reduce||flipDone){board.scrollIntoView({behavior:reduce?'auto':'smooth'});return}flipGo()});
+
+var T=THREE,renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+renderer.setClearColor(0x000000,0);
+var scene=new T.Scene(),camera=new T.PerspectiveCamera(35,1,.1,60);
+function rnd(){return Math.random()}
+function put(A,i,x,y,z){A[i*3]=x;A[i*3+1]=y;A[i*3+2]=z}
+function perim(w,h){var t=rnd()*2*(w+h),x,y;if(t<w){x=t-w/2;y=-h/2}else if(t<w+h){x=w/2;y=t-w-h/2}else if(t<2*w+h){x=w/2-(t-w-h);y=h/2}else{x=-w/2;y=h/2-(t-2*w-h)}return [x,y]}
+
+function makeMat(uni,Kn,fl,an){
+  var vd='',vm='',vs='',fn='float gB;\nvec2 rot2(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}\n';
+  for(var k=0;k<Kn;k++){vd+='attribute vec3 aT'+k+';';vs+=(k?'+':'')+'uW['+k+']';
+    if(an&&an[k]){fn+='vec3 A'+k+'(vec3 q){float w=uW['+k+'];'+an[k]+'return q;}\n';vm+='+A'+k+'(aT'+k+')*uW['+k+']'}else vm+='+aT'+k+'*uW['+k+']'}
+  function W(i){return i<0?'0.':'uW['+i+']'}
+  var vert=['uniform float uT;uniform float uScale;uniform float uSpin;uniform float uIntro;uniform float uOp;uniform float uRn;uniform float uRip;uniform float uSz;uniform float uW['+Kn+'];',vd,
+  'attribute float aSeed;attribute float aSize;attribute float aFlag;attribute float aGrp;attribute float aSub;',fn,
+  'varying float vA;varying float vM;varying float vF;varying float vGr;varying float vG;varying float vT;',
+  'void main(){',
+  ' gB=0.;float ws='+vs+';float fr=1.-min(ws,1.);',
+  ' float c=cos(uSpin),s=sin(uSpin);vec3 b=vec3(c*position.x+s*position.z,position.y,-s*position.x+c*position.z);',
+  ' float n=sin(b.x*3.+uT*.6+aSeed*6.)+sin(b.y*4.-uT*.5+aSeed*3.)+sin(b.z*3.5+uT*.4);',
+  ' b*=1.+.05*n*fr;b*=1.+.035*sin(uT*.8)*fr;',
+  ' vec3 p=b*fr'+vm+';',
+  ' p+=vec3(sin(uT*.7+aSeed*40.),sin(uT*.9+aSeed*23.),sin(uT*.8+aSeed*57.))*(.006+.012*(1.-fr));',
+  ' float rr=length(b);p+=b/(rr+.001)*sin(rr*16.-uT*5.)*.05*uRip*fr;',
+  ' p*=mix(1.8,1.,uIntro);',
+  ' vec4 mv=modelViewMatrix*vec4(p,1.);',
+  ' gl_PointSize=aSize*uScale/-mv.z*uSz*(.8+.5*sin(uT*1.5+aSeed*40.))*(1.+ws*.2);',
+  ' gl_Position=projectionMatrix*mv;',
+  ' vA=(.35+.65*aSeed)*uIntro*uOp*max(0.,1.+gB);vM=length(position)*uRn;',
+  ' float f=0.;if(aFlag>.5&&aFlag<1.5)f='+W(fl.c)+'*(.45+.55*sin(uT*5.));if(aFlag>1.5&&aFlag<2.5)f='+W(fl.b)+';vF=f;',
+  ' vGr=aFlag>2.5?'+W(fl.p)+':0.;vG=aGrp;vT='+W(fl.t)+';',
+  '}'].join('\n');
+  var frag=['uniform vec3 uEdge;uniform float uInv;varying float vA;varying float vM;varying float vF;varying float vGr;varying float vG;varying float vT;',
+  'void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,.0,d);a*=a;',
+  ' vec3 c=mix(uEdge,vec3(1.),smoothstep(.8,.1,vM));',
+  ' vec3 g=vG<.5?vec3(.4,.85,1.):vG<1.5?vec3(.85,.9,1.):vG<2.5?vec3(.62,.6,1.):vec3(.5,1.,.88);',
+  ' c=mix(c,g,vT*step(-.5,vG));c=mix(c,vec3(1.,.76,.26),vF);c=mix(c,vec3(.45,.47,.5),vGr);',
+  ' c=mix(c,c*.16+vec3(0.,.015,.04),uInv);gl_FragColor=vec4(c,min(1.,a*vA*(1.+uInv*.7))*(1.-.55*vGr));}'].join('\n');
+  return new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:vert,fragmentShader:frag});
+}
+function newUni(K,edge,rn){return {uT:{value:0},uScale:{value:800},uSpin:{value:0},uIntro:{value:0},uOp:{value:1},uRn:{value:rn},uRip:{value:0},uSz:{value:1},uInv:{value:0},uEdge:{value:new T.Color(edge[0],edge[1],edge[2])},uW:{value:new Array(K).fill(0)}}}
+function glow(stops){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+  stops.forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
+var dotTex=glow([[0,'rgba(255,255,255,1)'],[.25,'rgba(255,255,255,.7)'],[1,'rgba(255,255,255,0)']]);
+
+/* ---- AI particle set: 7 formations (platform, bot, connectors, creative tiles, time, brain, video) ---- */
+var N=7000,K=7;
+var P=new Float32Array(N*3),TA=[];for(var q0=0;q0<K;q0++)TA.push(new Float32Array(N*3));
+var SUB=new Float32Array(N),SEED=new Float32Array(N),SIZE=new Float32Array(N),FLAG=new Float32Array(N),GRP=new Float32Array(N);
+var gx=[],gy=[],gz=[],ge=[];
+for(var g=0;g<26;g++){var ga=rnd()*Math.PI*2,gr=Math.sqrt(rnd())*1.45;gx.push(Math.cos(ga)*gr);gy.push(Math.sin(ga)*gr);gz.push((rnd()-.5)*.3)}
+for(var a1=0;a1<26;a1++){var ds=[];for(var b1=0;b1<26;b1++)if(b1!==a1)ds.push([Math.hypot(gx[a1]-gx[b1],gy[a1]-gy[b1]),b1]);ds.sort(function(m,n){return m[0]-n[0]});ge.push([a1,ds[0][1]]);ge.push([a1,ds[1][1]])}
+var PL=0,BO=1,CO=2,CR=3,TI=4,BR=5,VI=6;
+for(var i=0;i<N;i++){
+  var u=rnd()*2-1,th=rnd()*Math.PI*2,s=Math.sqrt(1-u*u),shell=rnd()<.62,r=shell?.72+(rnd()-.5)*.14:Math.pow(rnd(),.6)*.66;
+  var bx=Math.cos(th)*s*r,by=u*r,bz=Math.sin(th)*s*r;put(P,i,bx,by,bz);
+  SEED[i]=rnd();SIZE[i]=.012+Math.pow(rnd(),3)*.03;GRP[i]=-1;
+  if(i%4===1){var lu=rnd()*2-1,lt=rnd()*Math.PI*2,ls=Math.sqrt(1-lu*lu);put(TA[PL],i,-1.75+Math.cos(lt)*ls*.4,lu*.4,Math.sin(lt)*ls*.4)}
+  else if(rnd()<.12){var bt=rnd();put(TA[PL],i,-1.4+bt*1.5,(rnd()-.5)*.08,(rnd()-.5)*.05)}
+  else put(TA[PL],i,bx*1.3+.55,by*1.3,bz*1.3);
+  var kind=rnd(),x2,y2;
+  if(kind<.3){var rr2=[.45,.85,1.25][i%3],a2=rnd()*Math.PI*2;x2=Math.cos(a2)*rr2;y2=Math.sin(a2)*rr2}
+  else if(kind<.5){var a3=(i%8)*Math.PI/4,d3=rnd()*1.25;x2=Math.cos(a3)*d3;y2=Math.sin(a3)*d3}
+  else if(kind<.9){SUB[i]=1;var a4=rnd()*.75,d4=Math.sqrt(rnd())*1.25;x2=Math.cos(a4+.4)*d4;y2=Math.sin(a4+.4)*d4}
+  else{var a5=rnd()*Math.PI*2,d5=Math.sqrt(rnd())*1.2;x2=Math.cos(a5)*d5;y2=Math.sin(a5)*d5}
+  if(i<30){x2=Math.cos(1.1)*1.5+(rnd()-.5)*.1;y2=Math.sin(1.1)*1.5+(rnd()-.5)*.1;FLAG[i]=2}
+  put(TA[BO],i,x2,y2,(rnd()-.5)*.03);
+  var m=rnd(),x3,y3,z3=(rnd()-.5)*.03,kk=i%4,dx=[1,0,-1,0][kk],dy=[0,1,0,-1][kk];
+  if(m<.26){var uu=rnd()*2-1,t3=rnd()*Math.PI*2,ss=Math.sqrt(1-uu*uu);x3=Math.cos(t3)*ss*.32;y3=uu*.32;z3=Math.sin(t3)*ss*.32}
+  else if(m<.64){var dd=.4+rnd()*1.3,wb=Math.sin(dd*8+kk)*.02;x3=dx*dd+dy*wb;y3=dy*dd+dx*wb}
+  else if(m<.74){var pw=(rnd()-.5)*.36;x3=dx*1.05+dy*pw;y3=dy*1.05+dx*pw}
+  else{var sq=rnd()<.8?perim(.34,.34):[(rnd()-.5)*.3,(rnd()-.5)*.3];x3=dx*1.8+sq[0];y3=dy*1.8+sq[1]}
+  put(TA[CO],i,x3,y3,z3);
+  var tile=i%14,col=tile%7,row2=(tile/7)|0,cx=(col-3)*.4,cy=(.5-row2)*.62,tw=.32,tha=.5,q=rnd(),lx,ly;
+  if(q<.3){var pp=perim(tw,tha);lx=pp[0];ly=pp[1]}else if(q<.55){var p2=perim(tw*.76,tha*.8);lx=p2[0];ly=p2[1]}else{lx=(rnd()-.5)*tw;ly=(rnd()-.5)*tha}
+  put(TA[CR],i,cx+lx,cy+ly,(rnd()-.5)*.02);
+  if(tile===9&&FLAG[i]===0)FLAG[i]=1;
+  if(rnd()<.5){var a=rnd()*Math.PI*2,rr=1+(rnd()-.5)*.04;put(TA[TI],i,Math.cos(a)*rr,Math.sin(a)*rr,(rnd()-.5)*.03)}
+  else{var k=i%4,base=k*Math.PI/2+Math.PI/4,sp=Math.pow(rnd(),.8),rad=2.5-1.5*sp,ang=base+.7*sp*sp,wob=Math.sin(sp*9+k)*.05;
+    put(TA[TI],i,Math.cos(ang)*(rad+wob),Math.sin(ang)*(rad+wob),(rnd()-.5)*.05);GRP[i]=k}
+  var gq=rnd(),x5,y5,z5;
+  if(gq<.3){var gi=(rnd()*26)|0,go=rnd()*.07;x5=gx[gi]+Math.cos(th)*go;y5=gy[gi]+Math.sin(th)*go;z5=gz[gi]+(rnd()-.5)*.05}
+  else if(gq<.82){var e=ge[(rnd()*ge.length)|0],et=rnd();x5=gx[e[0]]+(gx[e[1]]-gx[e[0]])*et+(rnd()-.5)*.015;y5=gy[e[0]]+(gy[e[1]]-gy[e[0]])*et+(rnd()-.5)*.015;z5=gz[e[0]]+(gz[e[1]]-gz[e[0]])*et}
+  else{var fa=rnd()*Math.PI*2,fr=Math.sqrt(rnd())*1.5;x5=Math.cos(fa)*fr;y5=Math.sin(fa)*fr;z5=(rnd()-.5)*.4}
+  put(TA[BR],i,x5,y5,z5);
+  var v=rnd(),x4,y4;
+  if(v<.08){x4=-1.7+Math.floor(rnd()*21)*.17;y4=(rnd()<.5?-.5:.5)}
+  else if(v<.4){var pf=rnd()<.7?perim(.96,.64):[(rnd()-.5)*.9,(rnd()-.5)*.6];x4=-1.2+pf[0];y4=pf[1]}
+  else if(v<.68){var pg=rnd()<.7?perim(.96,.64):[(rnd()-.5)*.9,(rnd()-.5)*.6];x4=pg[0];y4=pg[1]}
+  else if(v<.8){var ph=perim(.96,.64);if(rnd()<.55){x4=1.2+ph[0];y4=ph[1]}else{x4=1.2+(rnd()-.5)*1.6;y4=(rnd()-.5)*1.1}}
+  else{x4=1.2+(rnd()-.5)*1.9;y4=(rnd()-.5)*1.3}
+  put(TA[VI],i,x4,y4,(rnd()-.5)*.03);
+  if(FLAG[i]===0&&i%4===1)FLAG[i]=3;
+}
+/* ---- performance set: audit hub, funnel, growth bars, brand ripples, then markets, gin bottle, cruise ship, linked rings ---- */
+function pEdge(poly){var n=poly.length,tot=0,L=[],i;for(i=0;i<n;i++){var a=poly[i],b=poly[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);L.push(l);tot+=l}var t=rnd()*tot,k=0;while(k<n-1&&t>L[k]){t-=L[k];k++}var a2=poly[k],b2=poly[(k+1)%n],f=t/L[k];return [a2[0]+(b2[0]-a2[0])*f,a2[1]+(b2[1]-a2[1])*f]}
+function inPoly(poly,x,y){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function pFill(poly,bb){for(var k=0;k<30;k++){var x=bb[0]+rnd()*(bb[2]-bb[0]),y=bb[1]+rnd()*(bb[3]-bb[1]);if(inPoly(poly,x,y))return [x,y]}return pEdge(poly)}
+function rect(x0,y0,x1,y1){return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]}
+function sc2(poly,k){return poly.map(function(v){return [v[0]*k,v[1]*k]})}
+var BOT=[[-.38,-.9],[.38,-.9],[.38,.15],[.13,.45],[.13,.95],[.17,.95],[.17,1.1],[-.17,1.1],[-.17,.95],[-.13,.95],[-.13,.45],[-.38,.15]],BOTB=[-.4,-.9,.4,1.1];
+var SHK=.78,SHIP=[[[-1.25,-.35],[1.45,-.35],[1.1,-.72],[-1,-.72]],rect(-.9,-.35,.9,0),rect(-.7,0,.6,.3),rect(-.4,.3,.4,.55),rect(.08,.55,.3,.82)].map(function(q){return sc2(q,SHK)}),SHW=[.3,.25,.2,.15,.1];
+var HEXR=.38,HEXC=[-1.06,0,1.06];
+var N2=6000,K2=8;
+var P2=new Float32Array(N2*3),TB=[];for(var q1=0;q1<K2;q1++)TB.push(new Float32Array(N2*3));
+var SUB2=new Float32Array(N2),SEED2=new Float32Array(N2),SIZE2=new Float32Array(N2),FLAG2=new Float32Array(N2),GRP2=new Float32Array(N2);
+for(var j=0;j<N2;j++){
+  var u2=rnd()*2-1,t2=rnd()*Math.PI*2,s2=Math.sqrt(1-u2*u2),sh=rnd()<.6,r2=sh?.5+(rnd()-.5)*.1:Math.pow(rnd(),.6)*.46;
+  put(P2,j,Math.cos(t2)*s2*r2,u2*r2,Math.sin(t2)*s2*r2);
+  SEED2[j]=rnd();SIZE2[j]=.012+Math.pow(rnd(),3)*.028;GRP2[j]=-1;
+  var qa=rnd(),xa,ya;
+  if(qa<.2){var ua=rnd()*2-1,ta=rnd()*Math.PI*2,sa=Math.sqrt(1-ua*ua);xa=Math.cos(ta)*sa*.2;ya=ua*.2}
+  else if(qa<.65){var ka=j%11,aa=ka*Math.PI*2/11,ro=rnd()*.12,ab=rnd()*Math.PI*2;xa=Math.cos(aa)*.95+Math.cos(ab)*ro;ya=Math.sin(aa)*.95+Math.sin(ab)*ro}
+  else{var kb=j%11,ab2=kb*Math.PI*2/11,dd2=.22+rnd()*.6;xa=Math.cos(ab2)*dd2;ya=Math.sin(ab2)*dd2}
+  put(TB[0],j,xa,ya,(rnd()-.5)*.04);
+  var yf=-.9+rnd()*1.8,wf=.15+.6*(yf+.9)/1.8,xf;
+  var qf=rnd();
+  if(qf<.5){xf=(rnd()<.5?-1:1)*wf}else if(qf<.75){var yb=-.9+Math.round(rnd()*5)*.36;yf=yb;xf=(rnd()-.5)*2*(.15+.6*(yb+.9)/1.8)}else{xf=(rnd()-.5)*2*wf}
+  put(TB[1],j,xf,yf,(rnd()-.5)*.04);
+  var qg=rnd(),xg,yg,bi=j%5,bh=[.3,.5,.7,.95,1.3][bi],bxc=-.8+bi*.4;
+  if(qg<.8){var pr=rnd()<.35?perim(.22,bh):[(rnd()-.5)*.22,(rnd()-.5)*bh];xg=bxc+pr[0];yg=-.7+bh/2+pr[1]}
+  else{var tt=rnd();xg=-.9+tt*1.8;yg=-.55+tt*1.4+Math.sin(tt*6)*.04}
+  put(TB[2],j,xg,yg,(rnd()-.5)*.04);
+  var qr=rnd(),xr,yr;
+  if(qr<.82){var rr3=[.3,.6,.9,1.2][j%4],a6=rnd()*Math.PI*2;xr=Math.cos(a6)*rr3;yr=Math.sin(a6)*rr3}
+  else{var a7=rnd()*Math.PI*2,d7=Math.sqrt(rnd())*.18;xr=Math.cos(a7)*d7;yr=Math.sin(a7)*d7}
+  put(TB[3],j,xr,yr,(rnd()-.5)*.03);
+  var mq=rnd(),km=j%4,ang4=km*Math.PI/2+Math.PI/4,xm,ym,zm=(rnd()-.5)*.08;
+  if(mq<.5){var um=rnd()*2-1,tm=rnd()*6.283,sm2=Math.sqrt(1-um*um),rm=.3*Math.cbrt(rnd());xm=Math.cos(ang4)*.85+Math.cos(tm)*sm2*rm;ym=Math.sin(ang4)*.85+um*rm;zm=Math.sin(tm)*sm2*rm}
+  else if(mq<.9){var k2=(km+1)%4,a2b=k2*Math.PI/2+Math.PI/4,ta2=rnd();xm=(Math.cos(ang4)+(Math.cos(a2b)-Math.cos(ang4))*ta2)*.85+Math.sin(ta2*9)*.04;ym=(Math.sin(ang4)+(Math.sin(a2b)-Math.sin(ang4))*ta2)*.85+Math.cos(ta2*9)*.04}
+  else{var uh=rnd()*2-1,th2=rnd()*6.283,sh2=Math.sqrt(1-uh*uh),rh=.18*Math.cbrt(rnd());xm=Math.cos(th2)*sh2*rh;ym=uh*rh;zm=Math.sin(th2)*sh2*rh}
+  put(TB[4],j,xm,ym,zm);
+  var bp=rnd()<.5?pEdge(BOT):pFill(BOT,BOTB);put(TB[5],j,bp[0],bp[1],(rnd()-.5)*.05);
+  var shq=rnd(),shx,shy;
+  if(shq<.82){var wr=rnd(),pi=0,cw=SHW[0];while(pi<4&&wr>cw){pi++;cw+=SHW[pi]}var sp2=rnd()<.55?pEdge(SHIP[pi]):pFill(SHIP[pi],[-1.2,-.75,1.2,.7]);shx=sp2[0];shy=sp2[1]}
+  else{var wk=j%3,wx=-1.5+rnd()*3;shx=wx;shy=-.95-wk*.12+Math.sin(wx*3+wk)*.05}
+  put(TB[6],j,shx,shy,(rnd()-.5)*.05);
+  var pq=rnd(),px,py,pz=(rnd()-.5)*.05,hi=j%3,cxh=HEXC[hi];
+  if(pq<.3){var va=((rnd()*6)|0)*Math.PI/3,ao=rnd()*.05,aa2=rnd()*6.283;px=cxh+Math.cos(va)*HEXR+Math.cos(aa2)*ao;py=Math.sin(va)*HEXR+Math.sin(aa2)*ao}
+  else if(pq<.85){var ev=((rnd()*6)|0),e1=ev*Math.PI/3,e2a=(ev+1)*Math.PI/3,et2=rnd();px=cxh+(Math.cos(e1)+(Math.cos(e2a)-Math.cos(e1))*et2)*HEXR;py=(Math.sin(e1)+(Math.sin(e2a)-Math.sin(e1))*et2)*HEXR}
+  else{var bh2=j%2,bt2=rnd();px=HEXC[bh2]+HEXR+(HEXC[bh2+1]-HEXC[bh2]-2*HEXR)*bt2;py=(rnd()-.5)*.03}
+  put(TB[7],j,px,py,pz);
+}
+function mkGeo(P,TS,SEED,SIZE,FLAG,GRP,SB){
+  var g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));
+  TS.forEach(function(a,k){g.setAttribute('aT'+k,new T.BufferAttribute(a,3))});
+  g.setAttribute('aSeed',new T.BufferAttribute(SEED,1));g.setAttribute('aSize',new T.BufferAttribute(SIZE,1));
+  g.setAttribute('aFlag',new T.BufferAttribute(FLAG,1));g.setAttribute('aGrp',new T.BufferAttribute(GRP,1));g.setAttribute('aSub',new T.BufferAttribute(SB,1));return g;
+}
+var uA=newUni(K,[.42,.72,1.],1),uP=newUni(K2,[1,.84,.66],1.5);
+var ANA=[
+ 'gB+=w*smoothstep(.12,0.,abs(fract(q.x*.35-uT*.3)-.5))*1.4;',
+ 'float sw=uT*1.3,an=atan(q.y,q.x);if(aSub>.5){q.xy=rot2(q.xy,sw);an+=sw;}float d=mod(sw+1.15-an,6.2832);gB+=w*(exp(-d*1.6)*1.8-.25);',
+ 'gB+=w*pow(.5+.5*sin(length(q.xy)*9.-uT*4.),6.)*1.5;',
+ 'gB+=w*pow(.5+.5*sin(q.x*2.5+q.y*1.2-uT*2.5),8.)*1.6;',
+ 'if(aGrp>-.5)q.xy=rot2(q.xy,-uT*.35);else gB+=w*pow(.5+.5*sin(atan(q.y,q.x)-uT*1.5),10.)*1.4;',
+ 'gB+=w*pow(.5+.5*sin(uT*2.3+aSeed*60.),12.)*2.2;',
+ 'gB+=w*smoothstep(.3,0.,abs(q.x-(mod(uT*.9,4.4)-2.2)))*1.6;'
+];
+var ANP=[
+ 'q.xy=rot2(q.xy,uT*.12);gB+=w*pow(.5+.5*sin(length(q.xy)*8.-uT*3.5),6.)*1.4;',
+ 'gB+=w*pow(.5+.5*sin(q.y*9.+uT*3.),8.)*1.5;',
+ 'q.y=-.7+(q.y+.7)*(.8+.2*sin(uT*1.4-q.x*2.));',
+ 'float l=length(q.xy);if(l>.22){float nl=.25+mod(l-.25+uT*.22,1.05);q.xy*=nl/l;gB+=w*(.6*smoothstep(.5,.25,nl)-.9*smoothstep(.95,1.3,nl));}else gB+=w*.4*sin(uT*3.);',
+ 'gB+=w*pow(.5+.5*sin(atan(q.y,q.x)*4.-uT*3.),10.)*1.3;',
+ 'q.xy=rot2(q.xy,sin(uT*.8)*.06);gB+=w*pow(.5+.5*sin(q.y*12.-uT*3.+aSeed*6.),14.)*1.8;',
+ 'if(q.y<-.8){q.x=mod(q.x+1.5+uT*.35,3.)-1.5;q.y+=sin(q.x*3.+uT*2.)*.04;}else{q.y+=sin(uT*1.2)*.04;q.xy=rot2(q.xy,sin(uT*.9)*.04);}',
+ 'float cx=q.x<-.53?-1.06:(q.x>.53?1.06:0.);vec2 dd=q.xy-vec2(cx,0.);if(length(dd)<.47)q.xy=vec2(cx,0.)+rot2(dd,uT*.5*(cx==0.?-1.:1.));else gB+=w*pow(.5+.5*sin(q.x*10.-uT*4.),6.)*1.5;'
+];
+var matA=makeMat(uA,K,{c:3,b:1,p:0,t:4},ANA),matP=makeMat(uP,K2,{c:-1,b:-1,p:-1,t:-1},ANP);
+function makeOrb(geo,mat){var g=new T.Group(),pts=new T.Points(geo,mat);pts.frustumCulled=false;g.add(pts);scene.add(g);return g}
+var gA=makeOrb(mkGeo(P,TA,SEED,SIZE,FLAG,GRP,SUB),matA),gP=makeOrb(mkGeo(P2,TB,SEED2,SIZE2,FLAG2,GRP2,SUB2),matP);
+/* small dots orbit the hero orb: one per result on the board */
+var SAT=[];
+for(var si=0;si<R.length;si++){var spr=new T.Sprite(new T.SpriteMaterial({map:dotTex,color:R[si].g==='ai'?0x8fd3ff:0xffd7a8,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));scene.add(spr);SAT.push(spr)}
+
+var mx=0,my=0;
+document.addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight)*2+1});
+document.documentElement.addEventListener('mouseleave',function(){mx=my=0});
+var baseF=35;
+function resize(){
+  var w=innerWidth,h=innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false);
+  camera.aspect=w/h;baseF=w<900?44:35;camera.fov=baseF;camera.updateProjectionMatrix();
+  var sc=h*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360));uA.uScale.value=sc;uP.uScale.value=sc;
+}
+addEventListener('resize',resize);resize();
+
+var camPos=new T.Vector3(0,2.6,8.2),want=new T.Vector3(),tgt=new T.Vector3(),wantT=new T.Vector3(),tproj=new T.Vector3();
+var posA=new T.Vector3(0,0,0),posP=new T.Vector3(0,0,0),tA=new T.Vector3(),tP=new T.Vector3(),mp=new T.Vector3();
+var sA=1,sP=1,opA=1,opP=1,camY=2.6,tabOn=true,intro=0,spin=0,clock=new T.Clock(),az0=0,ox=0,oy=0;
+var bg=document.getElementById('bg'),txt=document.getElementById('txt');
+document.addEventListener('visibilitychange',function(){tabOn=!document.hidden});
+function lerp(a,b,t){return a+(b-a)*t}
+/* hero layout: beside the text on wide screens, under it otherwise; returns a scale that makes the orb fit its space */
+var heroX=0,heroY=0;
+function heroFit(vw,vh,ppu){
+  var sy=scrollY,rs=stage.getBoundingClientRect(),rt=txt.getBoundingClientRect(),top=rs.top+sy,bot=Math.min(vh,top+rs.height)-56,room;
+  if(vw>=1000){var l=rt.right+40,r2=vw-40;heroX=(l+r2)/2;heroY=(top+bot)/2;room=Math.min(r2-l,bot-top-40)}
+  else{var t0=rt.bottom+sy+44;heroX=vw/2;heroY=(t0+bot)/2;room=Math.max(140,bot-t0)}
+  return cl(room*.43/(1.03*ppu),.4,1.15);
+}
+
+/* slots: every section names a free spot on screen (x, y, radius in px) for the orb, so it never hides behind content */
+var cardsWrap=document.querySelector('.cards-wrap'),stopsEl=document.getElementById('stops'),yrsEl=document.getElementById('yrs');
+var POST=['c2','c3','c3b','c4'].map(function(id){return document.getElementById(id)});
+function sideSlot(sec,vh){
+  var sd=sec.querySelector('.side'),bd=sec.querySelector('.body'),rs=sec.getBoundingClientRect(),a=sd.getBoundingClientRect(),b=bd.getBoundingClientRect();
+  if(a.right>b.left-8)return null;
+  var lc=sd.lastElementChild?sd.lastElementChild.getBoundingClientRect():a,px=Math.min(a.width/2-8,110),lo=Math.max(lc.bottom+28,90),hi=Math.min(rs.bottom,vh)-32;
+  if(hi-lo<2*px)px=(hi-lo)/2;
+  if(px<36)return null;
+  return {x:a.left+a.width/2,y:cl(vh*.5,lo+px,hi-px),px:px};
+}
+function expSlot(vw,vh){
+  var a=stopsEl.getBoundingClientRect();
+  if(vw>=900){var l=a.right+40,px=Math.min((vw-l)/2-40,vh*.3,220);return px>50?{x:(l+vw)/2,y:vh*.52,px:px}:null}
+  var y0=yrsEl.getBoundingClientRect().bottom+24,room=vh-y0-24;
+  return room>140?{x:vw/2,y:y0+room/2,px:Math.min(room/2,110)}:null;
+}
+function postSlot(vw,vh){
+  for(var i=0;i<POST.length;i++){var r=POST[i].getBoundingClientRect();if(r.top<vh*.5&&r.bottom>vh*.5)return {i:i,s:i===1?expSlot(vw,vh):sideSlot(POST[i],vh)}}
+  return {i:-1,s:null};
+}
+function boardSlot(vw,vh,wide){
+  var cw=cardsWrap.getBoundingClientRect(),freeL=wide?Math.min(vw,cw.right)+24:vw;
+  if(openI>=0){var b=stgBox(vw,vh);if(b)return {x:(b.l+b.r)/2,y:(b.t+b.b)/2,px:Math.min(b.r-b.l,b.b-b.t)*.42,big:1};return null}
+  if(hovI>=0){var c=R[hovI].el.getBoundingClientRect();if(c.bottom>90&&c.top<vh)return {x:c.right-56,y:Math.max(100,c.top+60),px:44,card:1}}
+  if(wide){var px2=Math.min((vw-freeL)/2-24,vh*.22,170);if(px2>60)return {x:(freeL+vw)/2,y:vh*.5,px:px2}}
+  return null;
+}
+var stg=document.getElementById('stg'),stgK='';
+function stgBox(vw,vh){var pr=panel.getBoundingClientRect(),g=16;
+  if(vw-pr.right>=220+g)return {l:pr.right+g,t:pr.top,r:vw-g,b:pr.bottom};
+  if(pr.top-84>=150)return {l:g,t:76,r:vw-g,b:pr.top-12};
+  return null}
+function stgSet(b){stg.classList.toggle('on',!!b);if(!b)return;
+  var k=[b.l,b.t,b.r-b.l,b.b-b.t].map(Math.round).join();if(k===stgK)return;stgK=k;
+  stg.style.left=Math.round(b.l)+'px';stg.style.top=Math.round(b.t)+'px';stg.style.width=Math.round(b.r-b.l)+'px';stg.style.height=Math.round(b.b-b.t)+'px'}
+var slotP={x:0,y:0},boardV=0,postV=0,openK=0;
+
+function frame(){
+  requestAnimationFrame(frame);
+  if(!tabOn)return;
+  var dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,vh=innerHeight,vw=innerWidth;
+  var rf=flipEl.getBoundingClientRect(),rb=board.getBoundingClientRect(),re=exp.getBoundingClientRect(),rs=stage.getBoundingClientRect();
+  var hp=cl(-rs.top/(rs.height*.85),0,1),fp=cl(-rf.top/Math.max(1,rf.height-vh),0,1);
+  var lw=cl((vh*.6-rb.bottom)/(vh*.5),0,1),m=sm(0,1,lw);
+  var wide=vw>=1000,ppu=vh/(2*Math.tan(camera.fov*Math.PI/360)*Math.max(1,camPos.distanceTo(tgt)));
+  var inExp=re.top<vh*.5&&re.bottom>vh*.5,ep=cl(-re.top/Math.max(1,re.height-vh),0,1),stopI=Math.min(4,Math.floor(ep*5));
+  if(inExp)setStop(stopI);
+  if(intro<1){intro=reduce?1:Math.min(1,intro+dt/2.6);var e=ease(intro);uA.uIntro.value=e;uP.uIntro.value=e;canvas.style.filter=intro<1?'blur('+((1-e)*22).toFixed(1)+'px)':'none';canvas.style.opacity=e}
+  /* flip: T1 floods the screen, e2 re-forms on the board */
+  var T1=reduce?0:cl(hp*.18+cl(fp/.55,0,1)*.82,0,1),e2=sm(.56,.95,fp),Mx=1+4.8*Math.pow(T1,2.2)*(1-e2);
+  var bw=e2*(1-m),act=(bw>.5)?(openI>=0?openI:hovI):-1,ar=act>=0?R[act]:null;
+  /* where the orb should be */
+  var bs=bw>.01?boardSlot(vw,vh,wide):null,ps=m>.01?postSlot(vw,vh):{i:-1,s:null},pst=ps.s,expOn=m>.5&&ps.i===1&&inExp;
+  var vk=reduce?1:1-Math.exp(-dt/.3);boardV=lerp(boardV,bs?1:0,vk);postV=lerp(postV,pst?1:0,vk);
+  if(bs){slotP.x=bs.x;slotP.y=bs.y}else if(pst){slotP.x=pst.x;slotP.y=pst.y}
+  var stgOn=openI>=0&&bw>.5&&!!bs;stgSet(stgOn?stgBox(vw,vh):null);
+  openK=lerp(openK,stgOn?1:0,reduce?1:1-Math.exp(-dt/.25));
+  canvas.style.zIndex=stgOn?27:(bw>.5?3:1);
+  /* morph weights: the chosen card's shape on the board, a career shape in the experience rewind */
+  var k=reduce?1:1-Math.exp(-dt/.45);
+  for(var a0=0;a0<K;a0++){var tw=(ar&&ar.g==='ai'&&ar.shape===a0)?1:0;uA.uW.value[a0]+=(tw-uA.uW.value[a0])*k}
+  for(var p0=0;p0<K2;p0++){var tw2=(ar&&ar.g==='pf'&&ar.shape===p0)?1:0;if(expOn&&p0>=4)tw2=(stopI===p0-3)?1:0;uP.uW.value[p0]+=(tw2-uP.uW.value[p0])*k}
+  var tt=reduce?0:t;uA.uT.value=tt;uP.uT.value=tt;
+  if(!reduce)spin+=dt*(.07+.6*T1*T1*(1-e2))*(ar?.25:1);uA.uSpin.value=spin;uP.uSpin.value=-spin*.8;
+  /* scale: hero and flood first, then the board slot, then the section slot */
+  var bob=reduce?0:Math.sin(t*.35)*.05,hs=lerp(heroFit(vw,vh,ppu),1,T1);
+  var s1=1.42*Mx*hs,s2=2.05*Mx*hs,oa=1,op2=1;
+  if(e2>0){
+    var bpx=bs?bs.px:60,bs1=bpx/(ppu*.72),bs2=bpx/(ppu*.5),ba=1,bp=1;
+    if(ar&&ar.g==='pf'){bs2=bpx/(ppu*1.25);ba=0}else if(ar&&ar.g==='ai'){bs1=bpx/(ppu*1.6);bp=0}
+    s1=lerp(s1,bs1,e2);s2=lerp(s2,bs2,e2);oa=lerp(1,ba*boardV,e2);op2=lerp(1,bp*boardV,e2);
+  }
+  if(m>0){
+    var qpx=pst?pst.px:60,q1=qpx/(ppu*.72),q2=qpx/(ppu*.5),qa=.9,qp=.9;
+    if(expOn){
+      /* current role: one orb, performance core inside an AI shell; earlier roles: performance shapes only */
+      if(stopI===0){q2=.58*qpx/(ppu*.5);q1=qpx/(ppu*.72);qa=.5;qp=1}
+      else{q2=qpx/(ppu*1.3);qa=0;qp=1}
+    }
+    s1=lerp(s1,q1,m);s2=lerp(s2,q2,m);oa=lerp(oa,qa*postV,m);op2=lerp(op2,qp*postV,m);
+  }
+  tA.set(0,bob,0);tP.set(0,-bob,0);
+  var ks=reduce?1:1-Math.exp(-dt/.4);
+  posA.lerp(tA,ks);posP.lerp(tP,ks);sA=lerp(sA,s1,ks);sP=lerp(sP,s2,ks);
+  opA=lerp(opA,oa,ks);opP=lerp(opP,op2,ks);
+  gA.position.copy(posA);gP.position.copy(posP);gA.scale.setScalar(sA);gP.scale.setScalar(sP);
+  uA.uOp.value=opA;uP.uOp.value=opP;
+  var rx=-my*.16*(1-T1)*(1-openK),ry=ar?(reduce?0:Math.sin(t*.4)*.25*(1-openK)):0;
+  gA.rotation.x=gP.rotation.x=rx;gA.rotation.y=lerp(gA.rotation.y,ry,ks);gP.rotation.y=gA.rotation.y;
+  /* inversion: page floods white, particles turn dark */
+  var wb=sm(.30,.55,fp)*(1-m),inv=sm(.54,.62,fp)*(1-sm(0,.5,lw))*(1-openK);
+  uA.uInv.value=uP.uInv.value=inv;
+  var base=Math.pow(Mx,.7)*(1+inv*.45);
+  uA.uSz.value=base*cl(sA/1.42,.3,1.4)*(1+.6*openK);uP.uSz.value=base*cl(sP/2.05,.3,1.4)*(ar&&ar.g==='pf'?1.6:1)*(1+.4*openK);
+  matA.blending=matP.blending=inv>.5?T.NormalBlending:T.AdditiveBlending;
+  document.documentElement.classList.toggle('lt',wb>.5);
+  /* camera: drops level as the orb floods; swings round when a result is chosen */
+  var flat=Math.max(m,sm(.15,.6,T1)),selK=(openI>=0&&bw>.5)?1:0;
+  az0=lerp(az0,selK*((openI%2)?-.18:.18),reduce?1:1-Math.exp(-dt/.6));
+  var az=(reduce?0:.35*Math.sin(t*.08)*(1-flat))+az0,dz=8.2-1.4*T1*(1-e2);
+  camY=lerp(camY,lerp(2.6,.3,flat),reduce?1:1-Math.exp(-dt/.5));
+  want.set(Math.sin(az)*dz+mx*.4*(1-selK)*(1-flat*.6),camY+my*.25*(1-selK),Math.cos(az)*dz);wantT.set(0,0,0);
+  var ck=reduce?1:1-Math.exp(-dt/.5);
+  camPos.lerp(want,ck);tgt.lerp(wantT,ck);
+  camera.fov=baseF;camera.position.copy(camPos);camera.lookAt(tgt);
+  /* view offset puts the orb's centre on its slot */
+  camera.clearViewOffset();camera.updateProjectionMatrix();camera.updateMatrixWorld();
+  tproj.set(0,0,0).project(camera);var cx0=(tproj.x*.5+.5)*vw,cy0=(-tproj.y*.5+.5)*vh;
+  var hk=(1-T1)*(1-m),bk=e2*(1-m);
+  var dx=(heroX-cx0)*hk+(slotP.x-cx0)*(bk+m),dy=(heroY-cy0)*hk+(slotP.y-cy0)*(bk+m);
+  var kk2=reduce?1:1-Math.exp(-dt/(hovI>=0&&bw>.5?.22:.35));ox=lerp(ox,dx,kk2);oy=lerp(oy,dy,kk2);
+  if(Math.abs(ox)+Math.abs(oy)>.5)camera.setViewOffset(vw,vh,-ox,-oy,vw,vh);
+  camera.updateProjectionMatrix();
+  var tone=m,d0=lerp(4,10,tone),d1=lerp(5,22,tone),d2=lerp(10,36,tone);
+  bg.style.background='rgb('+Math.round(lerp(d0,243,wb))+','+Math.round(lerp(d1,245,wb))+','+Math.round(lerp(d2,248,wb))+')';
+  var pre=cl((vh-rf.top)/vh,0,1),fin=sm(.35,.8,pre),fa=fin*(1-sm(.30,.44,fp));
+  flEl.style.opacity=fa.toFixed(2);flEl.style.transform='translateY('+((1-fin)*28).toFixed(1)+'px) scale('+(1+sm(.2,.5,fp)*.1).toFixed(3)+')';
+  /* result dots orbit the hero orb, then fade as it floods */
+  var satV=(1-cl(T1*2.5,0,1))*(1-m),Rr=1.75*sP/2.05;
+  SAT.forEach(function(sp,i){var an=(reduce?0:t*.18)+i*Math.PI*2/SAT.length;
+    sp.position.set(posP.x+Math.cos(an)*Rr,posP.y+Math.sin(i*1.7+(reduce?0:t*.5))*.08,posP.z+Math.sin(an)*Rr);
+    var z=.13*sP/2.05;sp.scale.set(z,z,1);sp.material.opacity=satV*(.55+.2*Math.sin((reduce?0:t*2)+i));sp.visible=satV>.01;
+  });
+  renderer.render(scene,camera);
+}
+
+frame();
+})();
+</script>
+</body></html>
