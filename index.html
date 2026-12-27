@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bryan Thomas Portfolio</title>
 <style>body{margin:0;font-size:14px;font-family:system-ui,-apple-system,sans-serif}[hidden]{display:none!important}img{max-width:100%}</style>
-<meta name="description" content="Bryan Thomas, Head of Performance Marketing &amp; AI in Berlin. Ten years of paid media results, with the situation, role and measurement behind each one.">
+<meta name="description" content="Bryan Thomas, Head of Performance Marketing &amp; AI in Berlin. 10+ years of paid media: six brand case studies with the challenge, the work and how results were measured, plus the AI tools he builds.">
 <meta property="og:title" content="Bryan Thomas Portfolio">
-<meta property="og:description" content="Ten years in paid media, judged by what it returned.">
+<meta property="og:description" content="10+ years of performance marketing, measured in results.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bryanthomas31.github.io/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one fixed WebGL canvas behind everything. The hero orb sits beside the intro, floods the screen, the page turns light and the orb settles on the right of a results board. Choosing a result re-forms the orb into that result's shape. Then how I work, a pinned career rewind and contact. */
+/* Layout: one fixed WebGL canvas behind everything. The hero orb sits beside the intro, unwinds into a returns curve under the bridge line, then settles on the right of the case studies. Choosing a result re-forms the orb into that result's shape. Then how I work, a pinned career rewind and contact. */
 :root{
   --bg:#04050A; --surface:#0A0E15; --rule:#1B2432; --ink:#EAF2FA; --ink2:#8EA0B4;
   --accent:#8FD3FF; --warm:#FFD7A8; --navbg:#04050Acc; --panelbg:#0A0E15f2; color-scheme:dark;
@@ -52,15 +52,17 @@ a{color:inherit;text-decoration:none}
 .intro h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.6vw,80px);line-height:1;letter-spacing:-.025em;margin:14px 0 0;max-width:11em;text-wrap:balance}
 .intro h1 em{font-style:italic;color:var(--accent)}
 .intro p{margin:20px 0 0;max-width:34em;color:var(--ink2);font-size:clamp(15px,1.3vw,17px)}
-.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);max-width:680px}
-.proof div{min-width:0}
-.proof dt{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,34px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.proof dd{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--ink2)}
+.work{margin:28px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);max-width:680px}
+.work ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px}
+.work a{display:flex;flex-direction:column;min-height:44px;justify-content:center;padding:6px 0;pointer-events:auto;border-radius:6px}
+.work a b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2;transition:color .2s}
+.work a span{font-size:13px;color:var(--ink2);line-height:1.35}
+.work a:hover b{color:var(--warm)}
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);pointer-events:auto}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 .w{display:inline-block;animation:wordin 1.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes wordin{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
-@media (min-width:1000px){.gl .txt{max-width:min(620px,50%)}.gl .intro h1{font-size:clamp(40px,4.6vw,72px)}.gl .proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes wordin{from{opacity:.4;transform:translateY(.2em)}to{opacity:1;transform:none;filter:none}}
+@media (min-width:1000px){.gl .txt{max-width:min(620px,50%)}.gl .intro h1{font-size:clamp(40px,4.6vw,72px)}.gl .work ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stage:not(.gl){height:auto;padding-bottom:48px}
 .stage:not(.gl) .corner{display:none}
 .stage:not(.gl) .intro{position:static}
@@ -94,9 +96,19 @@ a{color:inherit;text-decoration:none}
 .card .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
 .card.ai .k{color:var(--accent)}
 .card .n{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1.05;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.card.lg .n{font-size:clamp(48px,5vw,64px)}
+.card.lg .n{font-size:clamp(44px,4.4vw,60px)}
+.card.lg .n.lng{font-size:clamp(34px,3vw,42px);margin-top:14px}
 .card.ai .n{font-size:30px}
 .card .m{font-weight:500;line-height:1.35}
+.card .b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;padding-right:28px}
+.card .ln{margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.card .pj{margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.gsub{margin:-4px 0 14px;max-width:40em;color:var(--ink2);font-size:15px}
+.glab.ai2{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule)}
+.glab.ai2 .mono:first-child{color:var(--accent)}
+.panel .pjb{border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:12px}
+.panel .pjb h3{margin:0;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35}
+.panel .pjb .pjn{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1;color:var(--warm);margin-right:8px;font-variant-numeric:tabular-nums}
 .card .c{margin-top:auto;padding-top:12px;font-size:14px;color:var(--ink2)}
 .card .ch{font-family:var(--mono);font-size:11px;color:var(--ink2);letter-spacing:.02em}
 .card .go{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:13px;color:var(--ink2);transition:transform .25s}
@@ -105,12 +117,84 @@ a{color:inherit;text-decoration:none}
 @media (min-width:760px){.grid.pf .card.lg{min-height:230px}}
 .card[hidden],.glab[hidden],.grid[hidden]{display:none}
 
+
+/* case index */
+.idx{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 24px;width:100%;padding:28px 10px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .25s}
+.row:hover,.row:focus-visible,.row.hot{background:#ffffff07}
+.row .ix{font-family:var(--mono);font-size:12px;color:var(--ink2);padding-top:12px}
+.row .b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.8vw,40px);line-height:1.08;letter-spacing:-.02em;transition:color .25s}
+.row:hover .b,.row:focus-visible .b{color:var(--warm)}
+.row .mt{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.row .hk{display:block;margin-top:12px;max-width:40em;color:var(--ink2)}
+.row .rt{text-align:right}
+.row .n{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.2vw,46px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .nl{display:block;margin-top:6px;font-size:13px;color:var(--ink2);max-width:14em;margin-left:auto}
+.row .vc{grid-column:2/-1;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.row .vc i{font-style:normal;display:inline-block;transition:transform .25s}
+.row:hover .vc i{transform:translateX(4px)}
+@media (max-width:640px){.row{grid-template-columns:30px minmax(0,1fr)}.row .rt{grid-column:2;text-align:left;margin-top:14px}.row .nl{margin-left:0}}
+/* case page */
+html.caseon,html.caseon body{overflow:hidden}
+.case{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(28px);transition:opacity .45s,transform .6s cubic-bezier(.3,.7,.2,1)}
+.case.on{opacity:1;transform:none}
+.cbar{position:sticky;top:0;z-index:3;background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.cbar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.cbtn{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.cbtn:hover{color:var(--warm)}
+.ccov{display:grid;gap:36px;padding-block:64px 48px}
+@media (min-width:900px){.ccov{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:calc(100vh - 61px);padding-block:40px}}
+.ccov h1{margin:14px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.ccov .sum{margin:22px 0 0;max-width:30em;color:var(--ink2);font-size:clamp(17px,1.5vw,20px);line-height:1.55}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:34px}
+.chead .n{font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,84px);line-height:1;letter-spacing:-.03em;color:var(--warm);font-variant-numeric:tabular-nums}
+.chead .l{color:var(--ink2)}
+.crole{margin:26px 0 0;color:var(--ink2);font-size:15px}
+.cvis{height:min(62vh,560px);border-radius:14px;border:1px solid var(--rule);background:radial-gradient(110% 90% at 50% 45%,#121a2e,#05080f 72%)}
+html:not(.gl) .cvis{display:none}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;margin:0;padding:26px 0;border-block:1px solid var(--rule)}
+.glance dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.glance dd{margin:6px 0 0;line-height:1.45}
+.glance dd b{font-weight:500;color:var(--warm)}
+.cs{max-width:820px;padding-block:64px 0}
+.cs>.mono{color:var(--warm)}
+.cs h2{margin:10px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.02em}
+.cs h2 .pjn{color:var(--warm);margin-right:12px}
+.cs h3{margin:40px 0 14px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.cs p{margin:14px 0 0;max-width:40em}
+.cs .lead{font-size:clamp(17px,1.4vw,19px)}
+.cs .res b{font-weight:500;color:var(--warm)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--warm);padding-top:4px}
+.vz{margin-top:18px;padding:22px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.vz h4{margin:0 0 6px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.vr{display:grid;grid-template-columns:minmax(96px,170px) minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;font-size:14px}
+.vt{position:relative;height:12px;border-radius:3px;background:#ffffff08}
+.vt.dv{background:none}
+.vt.dv::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--rule)}
+.vb{position:absolute;top:0;height:100%;border-radius:3px;background:var(--warm);transform:scaleX(0);transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.vb.dim{background:var(--ink2)}
+.vz.in .vb{transform:scaleX(1)}
+.vv{min-width:52px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+.stat{padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:34px;line-height:1.05;color:var(--warm);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:14px;color:var(--ink2)}
+.cmeas{margin-top:18px;font-size:14px;color:var(--ink2)}
+.cnext{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:96px;padding-block:28px 72px;border-top:1px solid var(--rule)}
+.cnext button{display:flex;flex-direction:column;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cnext button+button{text-align:right;align-items:flex-end}
+.cnext b{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.1;transition:color .2s}
+.cnext button:hover b{color:var(--warm)}
+@media (max-width:639px){.vr{grid-template-columns:88px minmax(0,1fr) 52px;gap:10px}}
+@media (prefers-reduced-motion:reduce){.case,.vb{transition:none}}
 /* detail panel */
 .panel{position:fixed;z-index:26;top:calc(env(safe-area-inset-top,0px) + 68px);max-height:calc(100vh - 92px);left:max(16px,env(safe-area-inset-left,0px));width:min(500px,calc(100% - 32px));background:var(--panelbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:12px;padding:28px;overflow:auto;transform:translateX(calc(-100% - 40px));opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s,visibility 0s .7s;box-shadow:0 30px 80px -40px #0008}
 .panel.open{transform:none;opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s}
 .stg{position:fixed;z-index:25;left:0;top:0;width:0;height:0;border-radius:12px;background:radial-gradient(120% 90% at 50% 45%,#121a2e,#05080f 70%);border:1px solid #ffffff14;box-shadow:0 30px 80px -40px #0008;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility 0s .45s}
 .stg.on{opacity:1;visibility:visible;transition:opacity .6s .2s}
-.panel .pn{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;letter-spacing:-.03em;margin:12px 0 2px;color:var(--warm);font-variant-numeric:tabular-nums}
+.panel .pn{font-family:var(--serif);font-weight:300;font-size:56px;line-height:1;letter-spacing:-.03em;margin:12px 0 2px;color:var(--warm);font-variant-numeric:tabular-nums}
 #pTag{color:var(--warm)}
 .panel.aip .pn,.panel.aip #pTag{color:var(--accent)}
 .panel h2{font-family:var(--sans);font-weight:500;font-size:20px;line-height:1.3;margin:0 0 4px;padding-right:48px}
@@ -156,6 +240,9 @@ a{color:inherit;text-decoration:none}
 .big{font-family:var(--serif);font-weight:300;font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:-.03em;margin:0}
 .big em{font-style:italic;color:var(--accent)}
 .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.eml{flex-basis:100%;font-family:var(--serif,inherit);font-size:clamp(20px,2.4vw,28px);color:var(--ink);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.btn.pri{border-color:var(--accent);color:var(--accent)}
+.eok{font-size:14px;color:var(--ink2)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border:1px solid var(--rule);border-radius:99px;background:var(--surface);color:var(--ink);font:inherit;font-weight:500;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
 .btn:hover{border-color:var(--accent);box-shadow:0 0 28px -8px var(--accent);transform:translateY(-2px)}
 footer{padding-block:32px}
@@ -176,7 +263,7 @@ footer{padding-block:32px}
   .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
   @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 }
-@media (max-width:560px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.card .n{font-size:40px}.card.lg .n{font-size:48px}}
+@media (max-width:560px){.work ul{grid-template-columns:repeat(2,minmax(0,1fr))}.card .n{font-size:40px}.card.lg .n{font-size:48px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head><body>
@@ -187,48 +274,45 @@ footer{padding-block:32px}
 <div class="page">
 <header class="nav wrap"><div class="in">
   <a class="brand" href="#top">Bryan Thomas</a>
-  <nav aria-label="Chapters" id="chnav"><a href="#results"><i>1</i>Results</a><a href="#c2"><i>2</i>How I work</a><a href="#c3"><i>3</i>Experience</a><a href="#c4"><i>4</i>Contact</a></nav>
+  <nav aria-label="Chapters" id="chnav"><a href="#results"><i>1</i>Work</a><a href="#how"><i>2</i>How I work</a><a href="#experience"><i>3</i>Experience</a><a href="#contact"><i>4</i>Contact</a></nav>
 </div></header>
 
 <section class="stage" id="c1" aria-label="Introduction">
   <div class="intro wrap"><div class="in"><div class="txt" id="txt">
     <div class="mono" id="top">Berlin · Open to senior roles</div>
-    <h1 id="h1">Ten years of performance marketing, <em>measured in results.</em></h1>
-    <p>Head of Performance Marketing &amp; AI at FRASER. I run paid media for brands in banking, publishing, consumer goods and travel, and lead the agency's AI adoption.</p>
-    <dl class="proof" aria-label="Headline results">
-      <div><dt>−41%</dt><dd>Customer acquisition cost, Elephant Gin</dd></div>
-      <div><dt>10x</dt><dd>Registrations for a Swiss publisher group</dd></div>
-      <div><dt>−70%</dt><dd>Cost per quality visit, leading Swiss bank</dd></div>
-      <div><dt>CHF 3.5M</dt><dd>Media budgets planned for a publisher group</dd></div>
-    </dl>
-    <a class="more" href="#results" id="moreLink">See all results <span aria-hidden="true">↓</span></a>
+    <h1 id="h1">10+ years of performance marketing, <em>measured in results.</em></h1>
+    <p>Head of Performance Marketing &amp; AI at FRASER. I run paid media for brands in banking, publishing, consumer goods and travel, and lead the agency's AI adoption, building the tools myself.</p>
+    <a class="more" href="#results" id="moreLink">See the case studies <span aria-hidden="true">↓</span></a>
   </div></div></div>
-  <div class="corner bl mono cue">Scroll for the results<i>↓</i></div>
-  <div class="corner br mono">52.5200° N · 13.4050° E</div>
+    <div class="corner br mono">52.5200° N · 13.4050° E</div>
 </section>
 
-<section class="flip" id="cf" aria-hidden="true"><div class="pin wrap"><div class="in"><p class="fl" id="fl"><span>Ten years in paid media.</span><span>Judged by what it returned.</span></p></div></div></section>
+<section class="flip" id="cf" aria-hidden="true"><div class="pin wrap"><div class="in"><p class="fl" id="fl"><span>Six brands.</span><span>What changed, and how it was measured.</span></p></div></div></section>
 
 <section class="board wrap" id="results" aria-labelledby="bTitle">
   <div class="bcol">
     <div class="bh">
-      <div class="mono">Ch. 1 · Results</div>
+      <div class="mono">Ch. 1 · Case studies</div>
       <h2 id="bTitle">What the work returned</h2>
-      <p>Performance first, then the AI tools that support it. Select a result to see the situation, my role, what I did and how it was measured.</p>
+      <p>Six brands, each with a problem worth solving. Open one for the full case: the challenge, what I did, the results and how they were measured.</p>
     </div>
     <div class="cards-wrap">
-      <div class="chips" role="group" aria-label="Filter results" id="chips"></div>
-      <div class="glab" id="labPF"><span class="mono">Performance marketing</span><span class="mono" id="cntPF"></span></div>
-      <div class="grid pf" id="gridPF"></div>
-      <div class="glab" id="labAI"><span class="mono">AI and operations</span><span class="mono" id="cntAI"></span></div>
+      <div class="glab" id="labPF"><span class="mono">Case studies</span><span class="mono" id="cntPF"></span></div>
+      <ol class="idx" id="gridPF"></ol>
+      <div class="glab ai2" id="labAI"><span class="mono">What I build with AI</span><span class="mono" id="cntAI"></span></div>
+      <p class="gsub">Internal tools I designed and built at FRASER, so a small team can run more accounts well.</p>
       <div class="grid ai" id="gridAI"></div>
     </div>
   </div>
 </section>
 
 <div class="stg" id="stg" aria-hidden="true"></div>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <div class="cbar wrap"><div class="in"><button class="cbtn" id="cBack" type="button">← All work</button><span class="mono" id="cIdx"></span></div></div>
+  <div class="wrap"><div class="in" id="cBody"></div></div>
+</div>
 <aside class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="pTitle" inert>
-  <button class="close" id="close" type="button" aria-label="Close result">✕</button>
+  <button class="close" id="close" type="button" aria-label="Close case study">✕</button>
   <div class="mono" id="pTag"></div>
   <div class="pn" id="pNum"></div>
   <h2 id="pTitle"></h2>
@@ -237,11 +321,11 @@ footer{padding-block:32px}
   <div class="pnav"><button class="back" id="pPrev" type="button">← Previous</button><span class="mono" id="pCount"></span><button class="back" id="pNext" type="button">Next →</button></div>
 </aside>
 
-<section class="chap wrap" id="c2"><div class="in">
+<section class="chap wrap" id="how"><div class="in">
   <div class="side rv"><div class="mono">Ch. 2</div><h2>How I work, beyond campaigns</h2></div>
   <div class="body"><div class="how rv">
     <div><div class="tag">Leadership</div><h3>Running a department</h3><p>I lead FRASER's performance department, its P&amp;L and a team of two, and report to the CEO.</p></div>
-    <div><div class="tag">Planning</div><h3>Budgets and plans</h3><p>CHF 3.5M in media planned across a publisher group's titles, a EUR 1.5M+ two-market brand plan for 2027, and bank campaigns of up to about CHF 1M each.</p></div>
+    <div><div class="tag">Planning</div><h3>Budgets and plans</h3><p>Seven-figure media budgets planned across a publisher group's titles, a seven-figure two-market brand plan for 2027, and bank campaigns of up to seven figures each.</p></div>
     <div><div class="tag">Measurement</div><h3>Proving what worked</h3><p>Brand lift studies on Meta and Teads, Kantar brand lift built into plans, and channel-level cost analysis that decides where the money goes next.</p></div>
     <div><div class="tag">Team and business</div><h3>Building the team</h3><p>Led FRASER's strategic repitch, mentored a Senior Paid Social Manager, wrote onboarding documentation and led a senior hire.</p></div>
     <div><div class="tag">AI adoption</div><h3>Making a small team work bigger</h3><p>I lead the agency's AI programme. Since June 2026 I have built ten internal tools, mostly in Claude Code, and six are live.</p></div>
@@ -249,49 +333,55 @@ footer{padding-block:32px}
   </div></div>
 </div></section>
 
-<section class="exp" id="c3">
+<section class="exp" id="experience">
   <div class="pin wrap"><div class="in">
-    <div class="mono">Ch. 3 · Experience · scroll to rewind, latest first</div>
+    <div class="mono">Ch. 3 · Experience, latest first</div>
     <div class="stops" id="stops">
       <article class="stop job"><div class="jh"><h3>FRASER</h3><span class="mono">Berlin · 2026 – now</span></div>
         <div class="rl"><b>Head of Performance Marketing &amp; AI</b><span class="cur">Current</span></div>
-        <ul><li>Lead the department, its P&amp;L and a team of two, and the agency's AI programme. Report to the CEO.</li><li>Brand lift across four titles for a Swiss publisher group, an 11-country audit for a global kitchenware brand, and an approved 2027 plan for a European consumer brand.</li></ul></article>
+        <ul><li>Lead the department, its P&amp;L and a team of two, and the agency's AI programme. Report to the CEO.</li><li>Brand lift across four titles for a Swiss publisher group, an 11-country audit for a global kitchenware brand, and an approved 2027 plan for a European consumer brand.</li><li>Built the agency's AI campaign launch workflow and custom MCP servers: campaign setup including QA cut from 2–3 days to a day or less.</li></ul></article>
       <article class="stop job"><div class="jh"><h3>FRASER</h3><span class="mono">Zurich · 2024 – 2025</span></div>
         <div class="rl"><b>Senior Digital Campaign Manager</b></div>
-        <ul><li>Performance lead embedded in a leading Swiss bank's digital team, on campaigns of up to about CHF 1M each.</li><li>Turned a campaign 18% behind KPI into one 5% above it, and cut cost per quality visit 70% in a four-month test.</li></ul></article>
+        <ul><li>Performance lead embedded in a leading Swiss bank's digital team, on campaigns of up to seven figures each.</li><li>Turned a campaign 18% behind KPI into one 5% above it, and cut cost per quality visit 70% in a four-month test.</li></ul></article>
       <article class="stop job"><div class="jh"><h3>Elephant Gin</h3><span class="mono">Berlin · 2021 – 2023</span></div>
         <p class="about">Premium D2C spirits brand selling in Germany and the UK.</p>
         <div class="rl"><b>Senior Performance Marketing Manager</b><span class="mono">Promoted 2023</span></div>
         <ul><li>Full-funnel performance across Meta and Google, plus the Amazon stores in the UK and Germany.</li><li>On Meta, revenue +30%, CAC −41% and orders +44% on 15% less spend year on year.</li></ul></article>
       <article class="stop job"><div class="jh"><h3>Royal Caribbean Cruises</h3><span class="mono">Dubai · 2019 – 2021</span></div>
         <div class="rl"><b>Digital Marketing Executive</b></div>
-        <ul><li>Four cruise brands across nine countries on about USD 650k a year.</li><li>Site visits up 250% in 12 months.</li></ul></article>
+        <ul><li>Drove USD 1M+ in online bookings during peak seasons, across four cruise brands in nine countries.</li><li>Site visits up 250% in 12 months.</li></ul></article>
+      <article class="stop job"><div class="jh"><h3>Harbour.Space University</h3><span class="mono">Barcelona · 2017 – 2018</span></div>
+        <div class="rl"><b>MSc Digital Marketing</b></div>
+        <ul><li>Full-time master's degree, before joining Royal Caribbean.</li></ul></article>
       <article class="stop job"><div class="jh"><h3>Polypack</h3><span class="mono">Sharjah · 2013 – 2017</span></div>
         <div class="rl"><b>Digital Marketing &amp; Business Development</b></div>
         <ul><li>Set up the company's website, search ads and social presence.</li></ul></article>
     </div>
-    <ol class="yrs" id="yrs" aria-hidden="true"><li>2026</li><li>2024</li><li>2021</li><li>2019</li><li>2013</li></ol>
+    <ol class="yrs" id="yrs" aria-hidden="true"><li>2026</li><li>2024</li><li>2021</li><li>2019</li><li>2017</li><li>2013</li></ol>
   </div></div>
 </section>
-<section class="chap wrap" id="c3b"><div class="in">
+<section class="chap wrap" id="more"><div class="in">
   <div class="side rv"><div class="mono">Ch. 3 · More</div><h2>Beyond the roles</h2></div>
   <div class="body">
     <div class="xp rv">
       <div><h3>Also built</h3><div class="tags"><span>Media planning app</span><span>FRASER Design System</span><span>Brand deck and document skill</span><span>Figma asset export plugin</span><span>Morning Brief agent</span><span>GA4 funnel audits</span></div></div>
-      <div><h3>Expertise</h3><div class="tags"><span>Full-funnel planning</span><span>Paid Social</span><span>SEA</span><span>Programmatic</span><span>Multi-market campaigns</span><span>Audits &amp; roadmaps</span><span>Brand lift measurement</span><span>Agent design</span><span>Team leadership</span></div></div>
+      <div><h3>Expertise</h3><div class="tags"><span>Full-funnel planning</span><span>Paid Social</span><span>SEA</span><span>Programmatic</span><span>Multi-market campaigns</span><span>Audits &amp; roadmaps</span><span>Brand lift measurement</span><span>Agent design</span><span>Custom MCP servers</span><span>Team leadership</span></div></div>
       <div><h3>Education</h3><p>MSc Digital Marketing, Harbour.Space University, Barcelona<br>BCom Marketing, St. Joseph's College of Commerce, Bangalore</p></div>
       <div><h3>Certifications</h3><p>Google Ads (Search, Display, Apps), Advanced Google Analytics, Google Tag Manager, SEMrush, StackAdapt Programmatic, IBM Enterprise Design Thinking</p></div>
     </div>
   </div>
 </div></section>
 
-<section class="chap wrap" id="c4" style="border-bottom:0"><div class="in">
+<section class="chap wrap" id="contact" style="border-bottom:0"><div class="in">
   <div class="side rv"><div class="mono">Ch. 4</div><h2>Contact</h2></div>
   <div class="body rv">
-    <p class="big">Let's build something <em>that compounds.</em></p>
+    <p class="big">Hiring for performance or AI-led growth? <em>Let's talk.</em></p>
     <p style="max-width:34em;color:var(--ink2);margin:24px 0 0">Open to senior performance marketing roles across Europe and the Middle East.</p>
     <div class="contact" id="contactRow">
+      <span class="eml" id="eml" data-u="bryan.thomas31" data-d="gmail.com"></span>
+      <button class="btn pri" id="emlCopy" type="button">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/bryanmthomas/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <span class="eok" id="emlOk" role="status" aria-live="polite"></span>
     </div>
   </div>
 </div></section>
@@ -303,67 +393,96 @@ footer{padding-block:32px}
 (function(){
 /* results: performance first. shape = which particle formation the orb takes when this result is chosen */
 var R=[
- {id:'gin',g:'pf',k:'Efficiency',big:1,n:'−41%',m:'customer acquisition cost',c:'Elephant Gin, in-house',y:'2021–23',ch:'Meta · Google',shape:5,
-  role:['Led','Senior Performance Marketing Manager, owning full-funnel strategy.'],
-  sit:'A premium D2C spirits brand selling in Germany and the UK, right after the iOS 14 tracking changes.',
-  did:'Owned full-funnel strategy on EUR 100k+ quarterly budgets, ran constant creative and media testing on Meta, and managed the Google Ads agency.',
-  res:'On Meta, revenue <b>+30%</b>, CAC <b>−41%</b> and orders <b>+44%</b> on 15% less spend year on year. On Google, CPA <b>−22%</b> and revenue <b>+18%</b> on 11% less spend.',
-  meas:'Year-on-year comparison of Meta and Google results.',scope:'EUR 100k+ a quarter · Germany and UK · Meta, Google Search, Shopping and Display'},
- {id:'reg',g:'pf',k:'Growth',big:1,n:'10x',m:'Google registrations',c:'Swiss publisher group',y:'2026',ch:'Performance Max · Search',shape:2,
-  role:['Led','Rebuilt the campaign, with a colleague on the landing page.'],
-  sit:'A regional registration campaign for the publisher group in spring 2026.',
-  did:'Rebuilt it around a single message and an on-page form, built the landing page with a colleague, and moved spend into Performance Max and non-brand Search.',
-  res:'<b>10x Google registrations</b> at <b>96% lower cost per registration</b>. 87% of registrations came from 43% of the budget, with 1,538 unique registrants.',
-  scope:'Google Performance Max and non-brand Search · on-page registration form'},
- {id:'bank70',g:'pf',k:'Efficiency',big:1,n:'−70%',m:'cost per quality visit',c:'Leading Swiss bank',y:'2025',ch:'Meta · Snapchat',shape:1,
-  role:['Led','Ran the channel analysis and wrote the executive summary.'],
-  sit:'A four-month acquisition test comparing two product offers, with Meta as the main channel.',
-  did:'Analysed cost per engagement by channel, dropped Snapchat, rebalanced Meta and wrote the executive summary.',
-  res:'Cost per engagement <b>−40%</b> and cost per quality visit <b>−70%</b>.',
-  meas:'Cost per engagement and cost per quality visit, compared by channel across the test.',scope:'Four-month test · two product offers'},
- {id:'recall',g:'pf',k:'Brand',n:'+20%',m:'ad recall across four titles',c:'Swiss publisher group',y:'2025–26',ch:'Meta · Teads',shape:3,
-  role:['Led','Planned the channels and measurement, and presented the case study to the client.'],
-  sit:'The group wanted one awareness campaign across four of its brands and regions, run without its incumbent agencies.',
-  did:'Planned the channels and measurement, set up Meta and Teads brand lift studies, and presented the case study to the client.',
-  res:'Awareness up to <b>+16.8%</b> on Meta. On Teads, awareness <b>+17%</b> and ad recall <b>+20%</b>. Further campaigns for the same client followed.',
-  meas:'Meta and Teads brand lift studies.',scope:'Four brands and regions'},
- {id:'turn',g:'pf',k:'Efficiency',n:'+5%',m:'above KPI, from 18% behind',c:'Leading Swiss bank',y:'2024',ch:'Paid social',shape:4,
-  role:['Led','Took over the campaign in its second month.'],
-  sit:'I took over an entrepreneurs campaign in its second month. It was 18% behind its quality-visit KPI and 17% underspent.',
-  did:'Reallocated budget and shut down the underperforming ad sets.',
-  res:'Finished <b>5% above KPI</b>, with cost per quality visit <b>17% below target</b> and the budget almost fully used.',
-  meas:'Quality visits and cost per quality visit against the campaign targets.',scope:'Business-banking campaign for entrepreneurs'},
- {id:'plan27',g:'pf',k:'Planning',n:'EUR 1.5M+',m:'two-market brand plan, approved',c:'European consumer brand',y:'2026',ch:'YouTube · Meta · Amazon DSP · Teads',shape:7,
-  role:['Led','Wrote the strategy, built the plan and negotiated the fee.'],
-  sit:'A two-market brand campaign for Germany and Italy across YouTube, Meta, Amazon DSP, Teads and a Spotify test.',
-  did:'Wrote the channel strategy around mental availability and two category entry points per market, built the plan with Kantar brand lift, and negotiated the fee.',
-  res:'The client approved the plan and the fee, and called the plan <b>“sharp and clearly argued”</b>.',
-  meas:'Kantar brand lift is built into the plan.',scope:'Germany and Italy · 2027 media plan'},
- {id:'audit',g:'pf',k:'Planning',n:'14',m:'markets of strategy work after an 11-country audit',c:'Global premium kitchenware brand',y:'2026',ch:'Paid media audit',shape:0,
-  role:['Led','Coordinated two freelancers and presented to the board.'],
+ {id:'gin',slug:'elephant-gin',g:'pf',c:'Elephant Gin',sec:'Premium D2C spirits · in-house',y:'2021–23',shape:5,n:'−41%',m:'customer acquisition cost on Meta',role:'Led',
+  hook:'Tracking broke after iOS 14. Could paid social still grow on less spend?',
+  sum:'Right after iOS 14 changed tracking, cut CAC 41% while Meta revenue grew 30% on 15% less spend.',
+  sit:'A premium D2C spirits brand selling in Germany and the UK. The iOS 14 tracking changes had just made paid social harder to measure and harder to scale.',
+  glance:[['Role','Senior Performance Marketing Manager, promoted 2023'],['Markets','Germany and UK'],['Channels','Meta, Google Search, Shopping and Display'],['Budget','*Six-figure* quarterly budgets'],['Period','2021–23']],
+  pj:[{role:['Led','Owned full-funnel strategy, in-house.'],
+   steps:['Owned full-funnel strategy on six-figure quarterly budgets across Germany and the UK.','Ran constant creative and media testing on Meta.','Managed the Google Ads agency across Search, Shopping and Display.'],
+   res:'On Meta, revenue <b>+30%</b>, CAC <b>−41%</b> and orders <b>+44%</b> on 15% less spend year on year. On Google, CPA <b>−22%</b> and revenue <b>+18%</b> on 11% less spend.',
+   viz:[{t:'div',h:'Meta, year on year',items:[['Spend',-15],['Revenue',30],['Orders',44],['CAC',-41]]},{t:'div',h:'Google, year on year',items:[['Spend',-11],['Revenue',18],['CPA',-22]]}],
+   meas:'Year-on-year comparison of Meta and Google results.'}]},
+ {id:'pub',slug:'publisher-group',g:'pf',c:'Swiss publisher group',sec:'Publishing · Switzerland',y:'2025–26',shape:3,n:'≈17%',m:'awareness lift across four titles',role:'Led',
+  hook:'Three briefs from one group: registrations, awareness across four titles, and the media plan.',
+  sum:'Three projects for one group: about 17% awareness lift across four titles, a rebuilt registration campaign, and seven-figure media budgets planned.',
+  sit:'A publisher group with titles in both German- and French-speaking Switzerland, working with FRASER across acquisition, awareness and planning.',
+  glance:[['Role','Led, at FRASER'],['Markets','German- and French-speaking Switzerland'],['Channels','Performance Max, non-brand Search, Meta, Teads'],['Budget','*Seven-figure* media budgets planned'],['Period','2025–26']],
+  pj:[{t:'Awareness across four titles',n:'≈17%',y:'2025–26',role:['Led','Planned the channels and measurement, and presented the case study to the client.'],
+   steps:['Planned one awareness campaign across four of the group\'s brands and regions, run without its incumbent agencies.','Set up Meta and Teads brand lift studies.','Presented the case study to the client.'],
+   res:'Awareness lift of <b>about 17%</b> on Meta and Teads, and ad recall lift of <b>up to 20%</b> on Teads. Further campaigns for the same client followed.',
+   viz:[{t:'stat',items:[['≈17%','awareness lift, Meta and Teads'],['Up to 20%','ad recall lift, Teads'],['Repeat','further campaigns followed']]}],
+   meas:'Meta and Teads brand lift studies.'},
+   {t:'Registration campaign',n:'10x',y:'2026',role:['Led','Rebuilt the campaign and built the landing page.'],
+   steps:['Rebuilt a regional registration campaign around a single message and an on-page form.','Built the landing page.','Moved spend into Performance Max and non-brand Search.'],
+   res:'<b>10x registrations from Google Ads</b> at <b>96% lower cost per registration</b>, with 1,538 unique registrants.',
+   viz:[{t:'idx',h:'Cost per registration, indexed to 100 before',items:[['Before',100],['After',4]]},{t:'share',h:'87% of registrations came from 43% of the budget',items:[['Share of budget',43],['Share of registrations',87]]}]},
+   {t:'Media planning',n:'7 figures',role:['Led','Planned the media budgets.'],
+   steps:['Planned media budgets across the group\'s titles in both language regions.'],
+   res:'<b>Seven-figure</b> media budgets planned across the group\'s titles.',
+   viz:[{t:'stat',items:[['7 figures','media budgets planned'],['2','language regions']]}]}]},
+ {id:'bank',slug:'swiss-bank',g:'pf',c:'Leading Swiss bank',sec:'Banking · Switzerland',y:'2024–25',shape:1,n:'−70%',m:'cost per quality visit',role:'Led',
+  hook:'A test with two offers, and a campaign 18% behind its KPI when I took it over.',
+  sum:'Embedded in the bank\'s digital team: cut cost per quality visit 70% in a test, and turned a campaign 18% behind KPI into 5% above.',
+  sit:'I worked as the performance lead inside the bank\'s digital team, on campaigns of up to seven figures each.',
+  glance:[['Role','Performance lead, embedded from FRASER'],['Market','Switzerland'],['Channels','Meta, Snapchat and paid social'],['Budget','Campaigns of up to *seven figures* each'],['Period','2024–25']],
+  pj:[{t:'Acquisition test',n:'−70%',y:'2025',role:['Led','Ran the channel analysis and wrote the executive summary.'],
+   steps:['Ran a four-month test comparing two product offers, with Meta as the main channel.','Analysed cost per engagement by channel.','Dropped Snapchat and rebalanced Meta.','Wrote the executive summary.'],
+   res:'Cost per engagement <b>−40%</b> and cost per quality visit <b>−70%</b>.',
+   viz:[{t:'idx2',h:'Indexed to 100 at the start of the test',items:[['Cost per engagement',100,60],['Cost per quality visit',100,30]]}],
+   meas:'Cost per engagement and cost per quality visit, compared by channel across the test.'},
+   {t:'Campaign turnaround',n:'+5%',y:'2024',role:['Led','Took over the campaign in its second month.'],
+   steps:['Took over an entrepreneurs campaign in its second month, 18% behind its quality-visit KPI and 17% underspent.','Reallocated budget.','Shut down the underperforming ad sets.'],
+   res:'Finished <b>5% above KPI</b>, with cost per quality visit <b>17% below target</b> and the budget almost fully used.',
+   viz:[{t:'div',h:'Quality visits against KPI',items:[['At takeover',-18],['At finish',5]]}],
+   meas:'Quality visits and cost per quality visit against the campaign targets.'}]},
+ {id:'rc',slug:'royal-caribbean',g:'pf',c:'Royal Caribbean Cruises',sec:'Travel · Middle East · in-house',y:'2019–21',shape:6,n:'USD 1M+',m:'online bookings in peak seasons',role:'Owned',
+  hook:'Four cruise brands, nine countries, one paid search setup.',
+  sum:'Four cruise brands across nine countries: drove USD 1M+ in online bookings during peak seasons, and site visits up 250% in 12 months.',
+  sit:'Digital marketing for four cruise brands across nine countries in the Middle East.',
+  glance:[['Role','Digital Marketing Executive, Middle East'],['Markets','Nine countries'],['Channels','Google Ads and retargeting'],['Budget','*Six-figure* annual budget'],['Period','2019–21']],
+  pj:[{role:['Owned','Digital Marketing Executive for the Middle East.'],
+   steps:['Ran multi-brand Google Ads and retargeting for four cruise brands.','Managed a six-figure annual budget across nine countries.','Automated executive reporting in Google Data Studio.'],
+   res:'Drove <b>USD 1M+ in online bookings</b> during peak seasons, and site visits up <b>250%</b> in 12 months.',
+   viz:[{t:'stat',items:[['USD 1M+','online bookings, peak seasons'],['+250%','site visits in 12 months'],['4','cruise brands'],['9','countries']]},{t:'idx',h:'Site visits, indexed to 100',items:[['12 months earlier',100],['12 months later',350]]}]}]},
+ {id:'kit',slug:'kitchenware-brand',g:'pf',c:'Global kitchenware brand',sec:'Premium kitchenware · 11 countries',y:'2026',shape:0,n:'14',m:'markets of strategy work',role:'Led',
+  hook:'Paid media in 11 countries, and no single view of it.',
+  sum:'An 11-country paid media audit that led to ongoing digital strategy and production planning across 14 markets.',
   sit:'The brand wanted one clear view of its paid media across 11 countries.',
-  did:'Coordinated two freelancers, went deep on Germany and the USA (about 60% of spend), and presented three board-level levers.',
-  res:'It did not become a media mandate, because the client keeps an agency in each country. It did lead to ongoing digital strategy and production planning across <b>14 markets</b>.',
-  scope:'11 countries · 13 ad accounts'},
- {id:'plan35',g:'pf',k:'Planning',n:'CHF 3.5M',m:'media budgets planned',c:'Swiss publisher group',y:'',ch:'German and French Switzerland',shape:4,
-  role:['Led','Planned the media budgets.'],
-  sit:'A publisher group with titles in both German- and French-speaking Switzerland.',
-  did:'Planned media budgets across the group\'s titles in both language regions.',
-  res:'<b>CHF 3.5M</b> in media budgets planned.',scope:'Several titles · two language regions'},
- {id:'rc',g:'pf',k:'Growth',n:'+250%',m:'site visits in 12 months',c:'Royal Caribbean Cruises',y:'2019–21',ch:'Google Ads · retargeting',shape:6,
-  role:['Owned','Digital Marketing Executive for the Middle East.'],
-  sit:'Digital marketing for four cruise brands across nine countries.',
-  did:'Ran multi-brand Google Ads and retargeting on about USD 650k a year, and automated executive reporting in Google Data Studio.',
-  res:'Site visits up <b>250%</b> in 12 months.',scope:'Four brands · nine countries · about USD 650k a year'},
- {id:'frames',g:'ai',k:'AI · Production',n:'≈2,350',m:'localised frames in under 25 hours',c:'Global kitchenware brand',y:'2026',ch:'Claude · Figma',shape:3,
+  glance:[['Role','Led, at FRASER'],['Markets','11 countries audited, 14 in strategy'],['Scope','13 ad accounts'],['Team','Two freelancers'],['Period','2026']],
+  pj:[{t:'Paid media audit',n:'14',role:['Led','Coordinated two freelancers and presented to the board.'],
+   steps:['Coordinated two freelancers across 11 countries and 13 ad accounts.','Went deep on Germany and the USA, about 60% of spend.','Presented three board-level levers.'],
+   res:'Led to ongoing digital strategy and production planning across <b>14 markets</b>.',
+   viz:[{t:'share',h:'Germany and the USA held about 60% of spend',items:[['Germany and USA',60],['Other nine countries',40]]}]}]},
+ {id:'plan27',slug:'consumer-brand',g:'pf',c:'European consumer brand',sec:'Consumer goods · Germany and Italy',y:'2026',shape:7,n:'7 figures',m:'two-market brand plan, approved',role:'Led',
+  hook:'Germany and Italy, five channels, one brand plan for 2027.',
+  sum:'Wrote the strategy and plan for a 2027 brand campaign in two markets. The client approved it and called it “sharp and clearly argued”.',
+  sit:'A two-market brand campaign for Germany and Italy across YouTube, Meta, Amazon DSP, Teads and a Spotify test.',
+  glance:[['Role','Led, at FRASER'],['Markets','Germany and Italy'],['Channels','YouTube, Meta, Amazon DSP, Teads, Spotify test'],['Budget','*Seven-figure* brand plan'],['Period','Planned in 2026 for 2027']],
+  pj:[{role:['Led','Wrote the strategy, built the plan and won the client’s sign-off.'],
+   steps:['Wrote the channel strategy around mental availability and two category entry points per market.','Built the plan across five channels, with Kantar brand lift built in.','Presented the plan and agreed the agency’s scope of work.'],
+   res:'The client approved the plan and the agency’s scope, and called the plan <b>“sharp and clearly argued”</b>.',
+   viz:[{t:'stat',items:[['7 figures','brand plan'],['2','markets'],['5','channels, incl. a Spotify test'],['Approved','plan and scope']]}],
+   meas:'Kantar brand lift is built into the plan.'}]},
+ {id:'launch',g:'ai',k:'AI · Activation · Now the standard',n:'≤ 1 day',m:'campaign setup and QA, down from 2–3 days',c:'FRASER',y:'2026',ch:'Claude · MCP · Meta · Google Ads',shape:0,
+  role:['Built','Designed and set up the launch workflow and its custom tools.'],
+  sit:'Large multi-channel campaigns took a long time to set up by hand, and every name, setting and asset had to match the media plan exactly.',
+  did:'Claude takes the media plan, the naming conventions and links to the ad assets, then builds and launches the campaigns. MCP and custom MCP tools connect it to Meta and Google Ads. On Google Ads the custom tools cover every campaign type: Search, Performance Max, Demand Gen and YouTube.',
+  res:'Setup including QA went from <b>2–3 days to a day or less</b>, with campaigns of <b>150+ ads</b> set up in one go to the agreed naming conventions. It is now the <b>standard setup</b> for every campaign the platform tools support.',scope:'Meta · Google Search, Performance Max, Demand Gen and YouTube'},
+ {id:'mcp',g:'ai',k:'AI · Engineering · Built from scratch',n:'Custom MCPs',m:'servers that give Claude full control of Google Ads',c:'FRASER',y:'2026',ch:'Claude Code · MCP · Google Ads API',shape:2,
+  role:['Built','Designed and built the servers myself in Claude Code.'],
+  sit:'Standard connectors could not create every Google Ads campaign type, so a full media plan could not be launched from Claude.',
+  did:'Built custom MCP servers in Claude Code that let Claude create and manage Search, Performance Max, Demand Gen and YouTube campaigns, and connected them alongside Meta through MCP.',
+  res:'They power the <b>campaign launch workflow</b>: setup including QA in a day or less instead of 2–3 days, with 150+ ads set up in one go.',scope:'Google Search, Performance Max, Demand Gen and YouTube · Meta'},
+ {id:'frames',g:'ai',k:'AI · Production · Now the standard',n:'≈2,350',m:'localised frames in under 25 hours',c:'Global kitchenware brand',y:'2026',ch:'Claude · Figma',shape:3,
   role:['Built','Designed and built the pipeline.'],
   sit:'A Black Friday campaign needed every ad in 14 languages. Designers rebuilt each frame by hand.',
   did:'A Claude and Figma pipeline: designers make English masters and Claude builds every language version in the same file, with line-break and sizing rules, channel safe zones and a visual review that logs every change.',
-  res:'About <b>2,350 frames</b> in 14 languages from 168 English masters, in under 25 hours including setup.',scope:'14 languages · Meta and Pinterest'},
- {id:'bot',g:'ai',k:'AI · Performance',n:'4',m:'always-on analyst routines in Slack',c:'FRASER',y:'Live since Jun 2026',ch:'Google · Meta · Microsoft · GA4',shape:1,
+  res:'About <b>2,350 frames</b> in 14 languages from 168 English masters, in under 25 hours including setup. It is now the <b>standard way localised campaigns are produced</b>, replacing frame-by-frame rebuilds.',scope:'14 languages · Meta and Pinterest'},
+ {id:'bot',g:'ai',k:'AI · Performance',n:'Always on',m:'paid media analyst in Slack',c:'FRASER',y:'Live since Jun 2026',ch:'Google · Meta · Microsoft · GA4',shape:1,
   role:['Built','Designed and built it for the performance team.'],
   sit:'Paid media was watched by hand, so stalls and anomalies were caught late.',
-  did:'A Slack analyst with a Monday briefing, a daily pulse that posts only when something is off, anomaly alerts and on-demand questions, with report decks on request.',
+  did:'A paid media analyst that works inside Slack. It posts a Monday briefing, a daily pulse only when something is off, and anomaly alerts. It answers the team\'s questions, and builds dashboards and decks as Claude artifacts.',
   res:'Campaigns are watched around the clock and problems are flagged early.',scope:'Google Ads, Meta, Microsoft Ads and GA4'},
  {id:'time',g:'ai',k:'AI · Operations',n:'Agency-wide',m:'timesheets that draft themselves',c:'FRASER',y:'Since Oct 2026',ch:'Claude plugin',shape:4,
   role:['Built','Designed and built the plugin.'],
@@ -376,7 +495,6 @@ var R=[
   did:'Led the move to Claude as the main AI platform, with access for every employee, an interactive onboarding, training paths and a knowledge base.',
   res:'The whole agency moved over and the old platform was switched off on 11 June 2026. It is the base for every tool listed here.',scope:'Every FRASER employee'}
 ];
-var FILTERS=['All','Efficiency','Growth','Brand','Planning','AI'];
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var narrow=window.matchMedia('(max-width: 639px)').matches;
 function cl(x,a,b){return Math.max(a,Math.min(b,x))}
@@ -395,44 +513,64 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 })();
 
 /* ---------- results board ---------- */
-var gridPF=document.getElementById('gridPF'),gridAI=document.getElementById('gridAI'),chips=document.getElementById('chips');
+var gridPF=document.getElementById('gridPF'),gridAI=document.getElementById('gridAI');
 var panel=document.getElementById('panel'),closeBtn=document.getElementById('close');
-var openI=-1,hovI=-1,lastFocus=null,filter='All';
+var openI=-1,hovI=-1,lastFocus=null;
 R.forEach(function(r,i){
-  var b=document.createElement('button');b.type='button';b.className='card '+r.g+(r.big?' lg':'');b.dataset.i=i;
+  var b=document.createElement('button');b.type='button';b.className='card '+r.g+(r.g==='pf'?' lg':'');b.dataset.i=i;
   b.setAttribute('aria-haspopup','dialog');
-  b.innerHTML='<span class="k">'+esc(r.k)+'</span><span class="go" aria-hidden="true">→</span><span class="n">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="c">'+esc(r.c)+(r.y?' · '+esc(r.y):'')+'</span><span class="ch">'+esc(r.ch)+'</span>';
+  if(r.g==='pf'){
+    var li=document.createElement('li');b.className='row';var k1=R.filter(function(x,j){return x.g==='pf'&&j<=i}).length;
+    b.innerHTML='<span class="ix">'+(k1<10?'0':'')+k1+'</span><span><span class="b">'+esc(r.c)+'</span><span class="mt">'+esc(r.sec)+' · '+esc(r.y)+'</span><span class="hk">'+esc(r.hook)+'</span></span><span class="rt"><span class="n">'+esc(r.n)+'</span><span class="nl">'+esc(r.m)+'</span></span><span class="vc">View case <i aria-hidden="true">→</i></span>';
+    b.removeAttribute('aria-haspopup');b.addEventListener('click',function(){openCase(i,b)});
+    b.addEventListener('mouseenter',function(){hovI=i});b.addEventListener('mouseleave',function(){if(hovI===i)hovI=-1});
+    b.addEventListener('focus',function(){hovI=i});b.addEventListener('blur',function(){if(hovI===i)hovI=-1});
+    li.appendChild(b);gridPF.appendChild(li);r.el=b;return;
+    var np=r.pj.length;
+    b.innerHTML='<span class="b">'+esc(r.c)+'</span><span class="go" aria-hidden="true">→</span><span class="k">'+esc(r.sec)+' · '+esc(r.y)+'</span><span class="n'+(r.n.length>5?' lng':'')+'">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="ln">'+esc(r.ln)+'</span><span class="pj">'+(np>1?np+' projects':'Case study')+'</span>';
+  }else{
+    b.innerHTML='<span class="k">'+esc(r.k)+'</span><span class="go" aria-hidden="true">→</span><span class="n">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="c">'+esc(r.c)+(r.y?' · '+esc(r.y):'')+'</span><span class="ch">'+esc(r.ch)+'</span>';
+  }
   b.addEventListener('click',function(){openR(i,b)});
   b.addEventListener('mouseenter',function(){hovI=i});b.addEventListener('mouseleave',function(){if(hovI===i)hovI=-1});
   b.addEventListener('focus',function(){hovI=i});b.addEventListener('blur',function(){if(hovI===i)hovI=-1});
   (r.g==='ai'?gridAI:gridPF).appendChild(b);r.el=b;
 });
-FILTERS.forEach(function(f){
-  var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=f;c.setAttribute('aria-pressed',f==='All'?'true':'false');
-  c.addEventListener('click',function(){setFilter(f)});chips.appendChild(c);
-});
-function inF(r){return filter==='All'||(filter==='AI'?r.g==='ai':(r.g==='pf'&&r.k===filter))}
-function visible(){return R.map(function(r,i){return i}).filter(function(i){return inF(R[i])})}
-function setFilter(f){
-  filter=f;Array.prototype.forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c.textContent===f?'true':'false')});
-  var np=0,na=0;R.forEach(function(r){var v=inF(r);r.el.hidden=!v;if(v){if(r.g==='ai')na++;else np++}});
-  document.getElementById('cntPF').textContent=np+(np===1?' result':' results');document.getElementById('cntAI').textContent=na+(na===1?' tool':' tools');
-  document.getElementById('labAI').hidden=gridAI.hidden=na===0;
-  document.getElementById('labPF').hidden=gridPF.hidden=np===0;
-  if(openI>=0&&!inF(R[openI]))closeR(false);
-}
-setFilter('All');
+var nPF=R.filter(function(r){return r.g==='pf'}).length,nAI=R.length-nPF;
+document.getElementById('cntPF').textContent=nPF+' brands';document.getElementById('cntAI').textContent=nAI+' tools';
+/* hero: selected work, each name opens its case study */
+var workList=document.getElementById('workList');
+if(workList)R.forEach(function(r,i){if(r.g!=='pf')return;
+  var li=document.createElement('li'),a=document.createElement('a');a.href='#results';
+  a.innerHTML='<b>'+esc(r.c)+'</b><span>'+esc(r.sec.split(' · ')[0])+'</span>';
+  a.href='#'+r.slug;a.addEventListener('click',function(e){e.preventDefault();openCase(i,a)});li.appendChild(a);workList.appendChild(li)});
+function visible(){return R.map(function(r,i){return i}).filter(function(i){return R[i].g==='ai'})}
 function row(label,html){return '<div><dt>'+label+'</dt><dd>'+html+'</dd></div>'}
+function roleH(r){return '<span class="role">'+esc(r[0])+'</span>'+esc(r[1])}
 function openR(i,btn){
   var r=R[i];openI=i;if(btn)lastFocus=btn;
   R.forEach(function(x,j){x.el.classList.toggle('sel',j===i)});
-  document.getElementById('pTag').textContent=r.k+(r.y?' · '+r.y:'');
-  document.getElementById('pNum').textContent=r.n;
-  document.getElementById('pTitle').textContent=r.m.charAt(0).toUpperCase()+r.m.slice(1);
-  document.getElementById('pWho').textContent=r.c+' · '+r.ch;
-  var h=row('My role','<span class="role">'+esc(r.role[0])+'</span>'+esc(r.role[1]))+row('Situation',esc(r.sit))+row('What I did',esc(r.did))+row('Result',r.res);
-  if(r.meas)h+=row('How it was measured',esc(r.meas));
-  if(r.scope)h+=row('Scope',esc(r.scope));
+  var h='';
+  if(r.g==='pf'){
+    document.getElementById('pTag').textContent=r.sec+' · '+r.y;
+    document.getElementById('pTitle').textContent=r.c;
+    document.getElementById('pNum').textContent=r.n;
+    document.getElementById('pWho').textContent=r.m.charAt(0).toUpperCase()+r.m.slice(1);
+    h=row('The challenge',esc(r.sit));
+    if(r.pj.length===1){var q=r.pj[0];
+      h+=row('My role',roleH(q.role))+row('What I did',esc(q.did))+row('Result',q.res);
+      if(q.meas)h+=row('How it was measured',esc(q.meas));if(q.scope)h+=row('Scope',esc(q.scope));
+    }else r.pj.forEach(function(q){
+      h+='<div class="pjb"><h3><span class="pjn">'+esc(q.n)+'</span>'+esc(q.t)+(q.y?' · '+esc(q.y):'')+'</h3>'+row('My role',roleH(q.role))+row('What I did',esc(q.did))+row('Result',q.res)+(q.meas?row('How it was measured',esc(q.meas)):'')+(q.scope?row('Scope',esc(q.scope)):'')+'</div>';
+    });
+  }else{
+    document.getElementById('pTag').textContent=r.k+(r.y?' · '+r.y:'');
+    document.getElementById('pNum').textContent=r.n;
+    document.getElementById('pTitle').textContent=r.m.charAt(0).toUpperCase()+r.m.slice(1);
+    document.getElementById('pWho').textContent=r.c+' · '+r.ch;
+    h=row('My role',roleH(r.role))+row('Situation',esc(r.sit))+row('What I did',esc(r.did))+row('Result',r.res);
+    if(r.meas)h+=row('How it was measured',esc(r.meas));if(r.scope)h+=row('Scope',esc(r.scope));
+  }
   document.getElementById('pDl').innerHTML=h;
   panel.classList.toggle('aip',r.g==='ai');
   var v=visible();document.getElementById('pCount').textContent=(v.indexOf(i)+1)+' / '+v.length;
@@ -445,24 +583,87 @@ function closeR(focus){
   if(focus&&lastFocus)lastFocus.focus({preventScroll:true});
 }
 function step(d){var v=visible(),p=v.indexOf(openI);if(p<0)return;var n=v[(p+d+v.length)%v.length];openR(n,R[n].el)}
+
+/* ---------- case pages: full screen, one link each (#slug) ---------- */
+var caseEl=document.getElementById('case'),cBody=document.getElementById('cBody'),caseI=-1,caseFrom=null,caseObs=null,caseT=0;
+var PF=R.map(function(r,i){return i}).filter(function(i){return R[i].g==='pf'});
+function fmt(v){return (v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',').replace(',','.')+'%'}
+function vizH(v){
+  var h='<div class="vz">'+(v.h?'<h4>'+esc(v.h)+'</h4>':'');
+  if(v.t==='div'){var mx=Math.max.apply(null,v.items.map(function(x){return Math.abs(x[1])}));
+    v.items.forEach(function(x){var w=Math.abs(x[1])/mx*(v.pos?100:50),neg=x[1]<0;
+      var st=v.pos?'left:0;width:'+w+'%;transform-origin:left':(neg?'right:50%;width:'+w+'%;transform-origin:right':'left:50%;width:'+w+'%;transform-origin:left');
+      h+='<div class="vr"><span>'+esc(x[0])+'</span><span class="vt'+(v.pos?'':' dv')+'"><span class="vb" style="'+st+'"></span></span><span class="vv">'+fmt(x[1])+'</span></div>'});}
+  else if(v.t==='idx'||v.t==='share'){var mx2=v.t==='share'?100:Math.max.apply(null,v.items.map(function(x){return x[1]}));
+    v.items.forEach(function(x,k){h+='<div class="vr"><span>'+esc(x[0])+'</span><span class="vt"><span class="vb'+(k===0&&v.items.length>1?' dim':'')+'" style="left:0;width:'+(x[1]/mx2*100)+'%;transform-origin:left"></span></span><span class="vv">'+x[1]+(v.t==='share'?'%':'')+'</span></div>'});}
+  else if(v.t==='idx2'){v.items.forEach(function(x){h+='<div class="vr"><span>'+esc(x[0])+'</span><span class="vt" style="height:auto;background:none;display:grid;gap:4px"><span class="vt"><span class="vb dim" style="left:0;width:100%;transform-origin:left"></span></span><span class="vt"><span class="vb" style="left:0;width:'+(x[2]/x[1]*100)+'%;transform-origin:left"></span></span></span><span class="vv">'+x[1]+' → '+x[2]+'</span></div>'});}
+  else if(v.t==='stat'){return '<div class="stats">'+v.items.map(function(x){return '<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('')+'</div>'}
+  return h+'</div>';
+}
+function pjH(q,multi,k){
+  var h='<section class="cs">';
+  if(multi)h+='<div class="mono">Project '+(k+1)+(q.y?' · '+esc(q.y):'')+'</div><h2><span class="pjn">'+esc(q.n)+'</span>'+esc(q.t)+'</h2><p><span class="role">'+esc(q.role[0])+'</span>'+esc(q.role[1])+'</p>';
+  else h+='<div class="mono">What I did</div><h2>The approach</h2><p><span class="role">'+esc(q.role[0])+'</span>'+esc(q.role[1])+'</p>';
+  h+='<h3>'+(multi?'What I did':'Steps')+'</h3><ol class="steps">'+q.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
+  h+='<h3>Results</h3><p class="res lead">'+q.res+'</p>'+(q.viz||[]).map(vizH).join('');
+  if(q.meas)h+='<p class="cmeas"><b>How it was measured.</b> '+esc(q.meas)+'</p>';
+  return h+'</section>';
+}
+function caseHTML(i){
+  var r=R[i],p=PF.indexOf(i),pv=R[PF[(p-1+PF.length)%PF.length]],nx=R[PF[(p+1)%PF.length]],multi=r.pj.length>1;
+  var h='<header class="ccov"><div><div class="mono">'+esc(r.sec)+' · '+esc(r.y)+'</div><h1 id="cTitle">'+esc(r.c)+'</h1><p class="sum">'+esc(r.sum)+'</p>'+
+    '<div class="chead"><span class="n">'+esc(r.n)+'</span><span class="l">'+esc(r.m)+'</span></div><p class="crole"><span class="role">'+esc(r.role)+'</span></p></div><div class="cvis" id="cVis" aria-hidden="true"></div></header>';
+  h+='<dl class="glance">'+r.glance.map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1]).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'</dd></div>'}).join('')+'</dl>';
+  h+='<section class="cs"><div class="mono">The challenge</div><h2>Where it started</h2><p class="lead">'+esc(r.sit)+'</p></section>';
+  r.pj.forEach(function(q,k){h+=pjH(q,multi,k)});
+  h+='<nav class="cnext" aria-label="More case studies"><button type="button" data-go="'+PF[(p-1+PF.length)%PF.length]+'"><span class="mono">← Previous case</span><b>'+esc(pv.c)+'</b></button><button type="button" data-go="'+PF[(p+1)%PF.length]+'"><span class="mono">Next case →</span><b>'+esc(nx.c)+'</b></button></nav>';
+  return h;
+}
+function openCase(i,from){
+  var r=R[i];if(!r||r.g!=='pf')return;
+  if(openI>=0)closeR(false);
+  if(caseI<0){caseFrom=from||document.activeElement;navSkip=performance.now()+4000;
+    window.scrollTo({top:board.getBoundingClientRect().top+scrollY-64,left:0,behavior:'instant'})}
+  clearTimeout(caseT);caseI=i;cBody.innerHTML=caseHTML(i);
+  document.getElementById('cIdx').textContent=(PF.indexOf(i)+1)+' / '+PF.length;
+  caseEl.hidden=false;caseEl.scrollTop=0;document.documentElement.classList.add('caseon');
+  void caseEl.offsetWidth;caseEl.classList.add('on');
+  try{history.replaceState(null,'','#'+r.slug)}catch(e){}
+  cBody.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.go)})});
+  if(caseObs)caseObs.disconnect();
+  var vz=cBody.querySelectorAll('.vz');
+  if(reduce||!('IntersectionObserver' in window))vz.forEach(function(e){e.classList.add('in')});
+  else{caseObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');caseObs.unobserve(e.target)}})},{root:caseEl,threshold:.35});vz.forEach(function(e){caseObs.observe(e)})}
+  setTimeout(function(){document.getElementById('cBack').focus({preventScroll:true})},60);
+}
+function closeCase(){
+  if(caseI<0)return;caseI=-1;caseEl.classList.remove('on');document.documentElement.classList.remove('caseon');
+  caseT=setTimeout(function(){caseEl.hidden=true;cBody.innerHTML=''},reduce?0:450);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(caseFrom&&caseFrom.focus)caseFrom.focus({preventScroll:true});
+}
+document.getElementById('cBack').addEventListener('click',closeCase);
+document.addEventListener('keydown',function(e){if(caseI>=0&&e.key==='Escape')closeCase()});
+function fromHash(){var h=(location.hash||'').slice(1),i=-1;R.forEach(function(r,j){if(r.slug&&r.slug===h)i=j});if(i>=0)openCase(i);else if(caseI>=0)closeCase()}
+addEventListener('hashchange',fromHash);setTimeout(fromHash,0);
 closeBtn.addEventListener('click',function(){closeR(true)});
 document.getElementById('pPrev').addEventListener('click',function(){step(-1)});
 document.getElementById('pNext').addEventListener('click',function(){step(1)});
 document.addEventListener('keydown',function(e){
-  if(openI<0)return;
+  if(openI<0||caseI>=0)return;
   if(e.key==='Escape')closeR(true);
   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 });
 
 /* scroll chrome: progress line and active chapter; the panel closes once the board scrolls away */
 var bar=document.getElementById('progBar'),links=document.querySelectorAll('#chnav a');
-var stage=document.getElementById('c1'),board=document.getElementById('results'),exp=document.getElementById('c3'),c4=document.getElementById('c4'),flipEl=document.getElementById('cf'),flEl=document.getElementById('fl'),canvas=document.getElementById('gl');
+var stage=document.getElementById('c1'),board=document.getElementById('results'),exp=document.getElementById('experience'),c4=document.getElementById('contact'),flipEl=document.getElementById('cf'),flEl=document.getElementById('fl'),canvas=document.getElementById('gl');
 var stopEls=document.querySelectorAll('.stop'),yrEls=document.querySelectorAll('#yrs li'),curStop=-1;
 function setStop(i){if(i===curStop)return;curStop=i;stopEls.forEach(function(e,k){e.classList.toggle('on',k===i)});yrEls.forEach(function(e,k){e.classList.toggle('on',k===i)})}
 function chrome(){
   var vh=innerHeight,doc=document.documentElement;
   bar.style.transform='scaleY('+cl(scrollY/Math.max(1,doc.scrollHeight-vh),0,1).toFixed(4)+')';
-  var act=-1;['results','c2','c3','c4'].forEach(function(id,i){if(document.getElementById(id).getBoundingClientRect().top<vh*.4)act=i});
+  var act=-1;['results','how','experience','contact'].forEach(function(id,i){if(document.getElementById(id).getBoundingClientRect().top<vh*.4)act=i});
   links.forEach(function(a,i){a.classList.toggle('act',i===act)});
   if(openI>=0){var rb=board.getBoundingClientRect();if(rb.bottom<vh*.25||rb.top>vh*.85)closeR(false)}
 }
@@ -487,8 +688,8 @@ function flipGo(){
   if(flipPlay||reduce)return;
   var a=flipStart(),pin=flipEl.offsetTop,b=boardTop();if(b<=a)return;
   document.documentElement.classList.add('playing');jump(a);
-  /* line rises in, holds so it can be read, then the flood and the board */
-  var seg=[[a,pin,900,'o'],[pin,pin,700,'h'],[pin,b,2000,'io']],t0=performance.now();
+  /* line rises in, the returns curve draws under it, then it gathers into the board */
+  var mid=Math.min(b,pin+innerHeight*.48),seg=[[a,pin,800,'o'],[pin,mid,1300,'io'],[mid,b,1400,'io']],t0=performance.now();
   flipPlay={b:b};
   (function tick(now){
     if(!flipPlay)return;
@@ -519,12 +720,12 @@ function put(A,i,x,y,z){A[i*3]=x;A[i*3+1]=y;A[i*3+2]=z}
 function perim(w,h){var t=rnd()*2*(w+h),x,y;if(t<w){x=t-w/2;y=-h/2}else if(t<w+h){x=w/2;y=t-w-h/2}else if(t<2*w+h){x=w/2-(t-w-h);y=h/2}else{x=-w/2;y=h/2-(t-2*w-h)}return [x,y]}
 
 function makeMat(uni,Kn,fl,an){
-  var vd='',vm='',vs='',fn='float gB;\nvec2 rot2(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}\n';
+  var vd='',vm='',vs='',fn='float gB;\nvec2 rot2(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}\nfloat cvY(float t){return -.8+1.65*pow(t,1.6)+.07*sin(t*17.)+.035*sin(t*41.);}\n';
   for(var k=0;k<Kn;k++){vd+='attribute vec3 aT'+k+';';vs+=(k?'+':'')+'uW['+k+']';
     if(an&&an[k]){fn+='vec3 A'+k+'(vec3 q){float w=uW['+k+'];'+an[k]+'return q;}\n';vm+='+A'+k+'(aT'+k+')*uW['+k+']'}else vm+='+aT'+k+'*uW['+k+']'}
   function W(i){return i<0?'0.':'uW['+i+']'}
-  var vert=['uniform float uT;uniform float uScale;uniform float uSpin;uniform float uIntro;uniform float uOp;uniform float uRn;uniform float uRip;uniform float uSz;uniform float uW['+Kn+'];',vd,
-  'attribute float aSeed;attribute float aSize;attribute float aFlag;attribute float aGrp;attribute float aSub;',fn,
+  var vert=['uniform float uT;uniform float uScale;uniform float uSpin;uniform float uIntro;uniform float uOp;uniform float uRn;uniform float uRip;uniform float uSz;uniform float uDraw;uniform float uW['+Kn+'];',vd,
+  'attribute vec4 aM;attribute float aSub;\n#define aSeed aM.x\n#define aSize aM.y\n#define aFlag aM.z\n#define aGrp aM.w\n',fn,
   'varying float vA;varying float vM;varying float vF;varying float vGr;varying float vG;varying float vT;',
   'void main(){',
   ' gB=0.;float ws='+vs+';float fr=1.-min(ws,1.);',
@@ -550,7 +751,7 @@ function makeMat(uni,Kn,fl,an){
   ' c=mix(c,c*.16+vec3(0.,.015,.04),uInv);gl_FragColor=vec4(c,min(1.,a*vA*(1.+uInv*.7))*(1.-.55*vGr));}'].join('\n');
   return new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:vert,fragmentShader:frag});
 }
-function newUni(K,edge,rn){return {uT:{value:0},uScale:{value:800},uSpin:{value:0},uIntro:{value:0},uOp:{value:1},uRn:{value:rn},uRip:{value:0},uSz:{value:1},uInv:{value:0},uEdge:{value:new T.Color(edge[0],edge[1],edge[2])},uW:{value:new Array(K).fill(0)}}}
+function newUni(K,edge,rn){return {uT:{value:0},uScale:{value:800},uSpin:{value:0},uIntro:{value:0},uOp:{value:1},uRn:{value:rn},uRip:{value:0},uSz:{value:1},uDraw:{value:1},uInv:{value:0},uEdge:{value:new T.Color(edge[0],edge[1],edge[2])},uW:{value:new Array(K).fill(0)}}}
 function glow(stops){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
   stops.forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
 var dotTex=glow([[0,'rgba(255,255,255,1)'],[.25,'rgba(255,255,255,.7)'],[1,'rgba(255,255,255,0)']]);
@@ -613,7 +814,8 @@ function sc2(poly,k){return poly.map(function(v){return [v[0]*k,v[1]*k]})}
 var BOT=[[-.38,-.9],[.38,-.9],[.38,.15],[.13,.45],[.13,.95],[.17,.95],[.17,1.1],[-.17,1.1],[-.17,.95],[-.13,.95],[-.13,.45],[-.38,.15]],BOTB=[-.4,-.9,.4,1.1];
 var SHK=.78,SHIP=[[[-1.25,-.35],[1.45,-.35],[1.1,-.72],[-1,-.72]],rect(-.9,-.35,.9,0),rect(-.7,0,.6,.3),rect(-.4,.3,.4,.55),rect(.08,.55,.3,.82)].map(function(q){return sc2(q,SHK)}),SHW=[.3,.25,.2,.15,.1];
 var HEXR=.38,HEXC=[-1.06,0,1.06];
-var N2=6000,K2=8;
+var N2=6000,K2=9,CW=3.2;
+function cvJ(t){return -.8+1.65*Math.pow(t,1.6)+.07*Math.sin(t*17)+.035*Math.sin(t*41)}
 var P2=new Float32Array(N2*3),TB=[];for(var q1=0;q1<K2;q1++)TB.push(new Float32Array(N2*3));
 var SUB2=new Float32Array(N2),SEED2=new Float32Array(N2),SIZE2=new Float32Array(N2),FLAG2=new Float32Array(N2),GRP2=new Float32Array(N2);
 for(var j=0;j<N2;j++){
@@ -652,12 +854,19 @@ for(var j=0;j<N2;j++){
   else if(pq<.85){var ev=((rnd()*6)|0),e1=ev*Math.PI/3,e2a=(ev+1)*Math.PI/3,et2=rnd();px=cxh+(Math.cos(e1)+(Math.cos(e2a)-Math.cos(e1))*et2)*HEXR;py=(Math.sin(e1)+(Math.sin(e2a)-Math.sin(e1))*et2)*HEXR}
   else{var bh2=j%2,bt2=rnd();px=HEXC[bh2]+HEXR+(HEXC[bh2+1]-HEXC[bh2]-2*HEXR)*bt2;py=(rnd()-.5)*.03}
   put(TB[7],j,px,py,pz);
+  /* returns curve: spend along x, return up y; the line, faint area under it, a baseline and three grid lines */
+  var cq=rnd(),ct,cx2,cy2,cz2=(rnd()-.5)*.05;
+  if(cq<.58){ct=rnd();cx2=-CW+ct*2*CW;cy2=cvJ(ct)+(rnd()-.5)*.025}
+  else if(cq<.66){ct=((j%14)+.5)/14;var ca=rnd()*6.283,cr=Math.sqrt(rnd())*.05;cx2=-CW+ct*2*CW+Math.cos(ca)*cr;cy2=cvJ(ct)+Math.sin(ca)*cr}
+  else if(cq<.84){ct=rnd();cx2=-CW+ct*2*CW;var lo2=-.95;cy2=lo2+(cvJ(ct)-lo2)*Math.pow(rnd(),.7)*.92}
+  else{ct=rnd();cx2=-CW+ct*2*CW;var gl2=j%4;cy2=gl2?-.95+gl2*.62:-.95;if(gl2&&(Math.floor(ct*60)%2))cx2=-CW+(Math.floor(ct*60)-1+rnd())/60*2*CW}
+  put(TB[8],j,cx2,cy2,cz2);
 }
 function mkGeo(P,TS,SEED,SIZE,FLAG,GRP,SB){
   var g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));
   TS.forEach(function(a,k){g.setAttribute('aT'+k,new T.BufferAttribute(a,3))});
-  g.setAttribute('aSeed',new T.BufferAttribute(SEED,1));g.setAttribute('aSize',new T.BufferAttribute(SIZE,1));
-  g.setAttribute('aFlag',new T.BufferAttribute(FLAG,1));g.setAttribute('aGrp',new T.BufferAttribute(GRP,1));g.setAttribute('aSub',new T.BufferAttribute(SB,1));return g;
+  var n=SEED.length,M=new Float32Array(n*4);for(var i=0;i<n;i++){M[i*4]=SEED[i];M[i*4+1]=SIZE[i];M[i*4+2]=FLAG[i];M[i*4+3]=GRP[i]}
+  g.setAttribute('aM',new T.BufferAttribute(M,4));g.setAttribute('aSub',new T.BufferAttribute(SB,1));return g;
 }
 var uA=newUni(K,[.42,.72,1.],1),uP=newUni(K2,[1,.84,.66],1.5);
 var ANA=[
@@ -677,7 +886,8 @@ var ANP=[
  'gB+=w*pow(.5+.5*sin(atan(q.y,q.x)*4.-uT*3.),10.)*1.3;',
  'q.xy=rot2(q.xy,sin(uT*.8)*.06);gB+=w*pow(.5+.5*sin(q.y*12.-uT*3.+aSeed*6.),14.)*1.8;',
  'if(q.y<-.8){q.x=mod(q.x+1.5+uT*.35,3.)-1.5;q.y+=sin(q.x*3.+uT*2.)*.04;}else{q.y+=sin(uT*1.2)*.04;q.xy=rot2(q.xy,sin(uT*.9)*.04);}',
- 'float cx=q.x<-.53?-1.06:(q.x>.53?1.06:0.);vec2 dd=q.xy-vec2(cx,0.);if(length(dd)<.47)q.xy=vec2(cx,0.)+rot2(dd,uT*.5*(cx==0.?-1.:1.));else gB+=w*pow(.5+.5*sin(q.x*10.-uT*4.),6.)*1.5;'
+ 'float cx=q.x<-.53?-1.06:(q.x>.53?1.06:0.);vec2 dd=q.xy-vec2(cx,0.);if(length(dd)<.47)q.xy=vec2(cx,0.)+rot2(dd,uT*.5*(cx==0.?-1.:1.));else gB+=w*pow(.5+.5*sin(q.x*10.-uT*4.),6.)*1.5;',
+ 'float t=(q.x+3.2)/6.4,on=1.-step(.07,abs(q.y-cvY(t)));if(t>uDraw)gB-=w*1.3;else{gB+=w*on*(pow(.5+.5*sin(t*14.-uT*2.5),8.)*1.2+smoothstep(.04,0.,uDraw-t)*2.2);gB-=w*(1.-on)*.5;}'
 ];
 var matA=makeMat(uA,K,{c:3,b:1,p:0,t:4},ANA),matP=makeMat(uP,K2,{c:-1,b:-1,p:-1,t:-1},ANP);
 function makeOrb(geo,mat){var g=new T.Group(),pts=new T.Points(geo,mat);pts.frustumCulled=false;g.add(pts);scene.add(g);return g}
@@ -715,7 +925,7 @@ function heroFit(vw,vh,ppu){
 
 /* slots: every section names a free spot on screen (x, y, radius in px) for the orb, so it never hides behind content */
 var cardsWrap=document.querySelector('.cards-wrap'),stopsEl=document.getElementById('stops'),yrsEl=document.getElementById('yrs');
-var POST=['c2','c3','c3b','c4'].map(function(id){return document.getElementById(id)});
+var POST=['how','experience','more','contact'].map(function(id){return document.getElementById(id)});
 function sideSlot(sec,vh){
   var sd=sec.querySelector('.side'),bd=sec.querySelector('.body'),rs=sec.getBoundingClientRect(),a=sd.getBoundingClientRect(),b=bd.getBoundingClientRect();
   if(a.right>b.left-8)return null;
@@ -736,8 +946,9 @@ function postSlot(vw,vh){
 }
 function boardSlot(vw,vh,wide){
   var cw=cardsWrap.getBoundingClientRect(),freeL=wide?Math.min(vw,cw.right)+24:vw;
+  if(caseI>=0){var cv=document.getElementById('cVis');if(!cv)return null;var v=cv.getBoundingClientRect();if(v.bottom<90||v.top>vh-40||v.width<40)return null;return {x:(v.left+v.right)/2,y:(v.top+v.bottom)/2,px:Math.min(v.width,v.height)*.4,big:1}}
   if(openI>=0){var b=stgBox(vw,vh);if(b)return {x:(b.l+b.r)/2,y:(b.t+b.b)/2,px:Math.min(b.r-b.l,b.b-b.t)*.42,big:1};return null}
-  if(hovI>=0){var c=R[hovI].el.getBoundingClientRect();if(c.bottom>90&&c.top<vh)return {x:c.right-56,y:Math.max(100,c.top+60),px:44,card:1}}
+  if(hovI>=0&&R[hovI].g==='ai'){var el=R[hovI].el,c=el.getBoundingClientRect(),nr=el.querySelector('.n').getBoundingClientRect(),hx=Math.max(nr.right+50,c.right-56);if(c.bottom>90&&c.top<vh)return {x:Math.min(hx,c.right-40),y:Math.max(100,nr.top+nr.height/2),px:cl((c.right-nr.right)/2-6,20,44),card:1}}
   if(wide){var px2=Math.min((vw-freeL)/2-24,vh*.22,170);if(px2>60)return {x:(freeL+vw)/2,y:vh*.5,px:px2}}
   return null;
 }
@@ -762,29 +973,31 @@ function frame(){
   var inExp=re.top<vh*.5&&re.bottom>vh*.5,ep=cl(-re.top/Math.max(1,re.height-vh),0,1),stopI=Math.min(4,Math.floor(ep*5));
   if(inExp)setStop(stopI);
   if(intro<1){intro=reduce?1:Math.min(1,intro+dt/2.6);var e=ease(intro);uA.uIntro.value=e;uP.uIntro.value=e;canvas.style.filter=intro<1?'blur('+((1-e)*22).toFixed(1)+'px)':'none';canvas.style.opacity=e}
-  /* flip: T1 floods the screen, e2 re-forms on the board */
-  var T1=reduce?0:cl(hp*.18+cl(fp/.55,0,1)*.82,0,1),e2=sm(.56,.95,fp),Mx=1+4.8*Math.pow(T1,2.2)*(1-e2);
-  var bw=e2*(1-m),act=(bw>.5)?(openI>=0?openI:hovI):-1,ar=act>=0?R[act]:null;
+  /* flip: the orb unwinds into a returns curve (C) that draws left to right (D), then e2 gathers it on the board */
+  var pre=cl((vh-rf.top)/vh,0,1),T1=reduce?0:sm(0,1,cl(hp*.3+pre*.7,0,1)),e2=sm(.56,.95,fp),Mx=1;
+  var D=reduce?1:sm(.5,1,pre)*.25+sm(0,.45,fp)*.75;uP.uDraw.value=D;
+  var bw=e2*(1-m),act=(bw>.5)?(caseI>=0?caseI:openI>=0?openI:hovI):-1,ar=act>=0?R[act]:null;
   /* where the orb should be */
   var bs=bw>.01?boardSlot(vw,vh,wide):null,ps=m>.01?postSlot(vw,vh):{i:-1,s:null},pst=ps.s,expOn=m>.5&&ps.i===1&&inExp;
   var vk=reduce?1:1-Math.exp(-dt/.3);boardV=lerp(boardV,bs?1:0,vk);postV=lerp(postV,pst?1:0,vk);
   if(bs){slotP.x=bs.x;slotP.y=bs.y}else if(pst){slotP.x=pst.x;slotP.y=pst.y}
   var stgOn=openI>=0&&bw>.5&&!!bs;stgSet(stgOn?stgBox(vw,vh):null);
-  openK=lerp(openK,stgOn?1:0,reduce?1:1-Math.exp(-dt/.25));
-  canvas.style.zIndex=stgOn?27:(bw>.5?3:1);
+  openK=lerp(openK,(stgOn||caseI>=0)?1:0,reduce?1:1-Math.exp(-dt/.25));
+  canvas.style.zIndex=caseI>=0?41:stgOn?27:(bw>.5?3:1);
   /* morph weights: the chosen card's shape on the board, a career shape in the experience rewind */
   var k=reduce?1:1-Math.exp(-dt/.45);
   for(var a0=0;a0<K;a0++){var tw=(ar&&ar.g==='ai'&&ar.shape===a0)?1:0;uA.uW.value[a0]+=(tw-uA.uW.value[a0])*k}
-  for(var p0=0;p0<K2;p0++){var tw2=(ar&&ar.g==='pf'&&ar.shape===p0)?1:0;if(expOn&&p0>=4)tw2=(stopI===p0-3)?1:0;uP.uW.value[p0]+=(tw2-uP.uW.value[p0])*k}
+  for(var p0=0;p0<8;p0++){var tw2=(ar&&ar.g==='pf'&&ar.shape===p0)?1:0;if(expOn&&p0>=4)tw2=(stopI===p0-3)?1:0;uP.uW.value[p0]+=(tw2-uP.uW.value[p0])*k}
+  var cvW=T1*(1-e2)*(1-m);uP.uW.value[8]=cvW;
   var tt=reduce?0:t;uA.uT.value=tt;uP.uT.value=tt;
   if(!reduce)spin+=dt*(.07+.6*T1*T1*(1-e2))*(ar?.25:1);uA.uSpin.value=spin;uP.uSpin.value=-spin*.8;
-  /* scale: hero and flood first, then the board slot, then the section slot */
+  /* scale: hero and curve first, then the board slot, then the section slot */
   var bob=reduce?0:Math.sin(t*.35)*.05,hs=lerp(heroFit(vw,vh,ppu),1,T1);
-  var s1=1.42*Mx*hs,s2=2.05*Mx*hs,oa=1,op2=1;
+  var cvS=Math.min(.84*vw/(2*CW*ppu),vh*.2/ppu),s1=1.42*hs,s2=lerp(2.05*hs,cvS,T1),oa=1-T1,op2=1;
   if(e2>0){
     var bpx=bs?bs.px:60,bs1=bpx/(ppu*.72),bs2=bpx/(ppu*.5),ba=1,bp=1;
     if(ar&&ar.g==='pf'){bs2=bpx/(ppu*1.25);ba=0}else if(ar&&ar.g==='ai'){bs1=bpx/(ppu*1.6);bp=0}
-    s1=lerp(s1,bs1,e2);s2=lerp(s2,bs2,e2);oa=lerp(1,ba*boardV,e2);op2=lerp(1,bp*boardV,e2);
+    s1=lerp(s1,bs1,e2);s2=lerp(s2,bs2,e2);oa=lerp(oa,ba*boardV,e2);op2=lerp(op2,bp*boardV,e2);
   }
   if(m>0){
     var qpx=pst?pst.px:60,q1=qpx/(ppu*.72),q2=qpx/(ppu*.5),qa=.9,qp=.9;
@@ -803,14 +1016,13 @@ function frame(){
   uA.uOp.value=opA;uP.uOp.value=opP;
   var rx=-my*.16*(1-T1)*(1-openK),ry=ar?(reduce?0:Math.sin(t*.4)*.25*(1-openK)):0;
   gA.rotation.x=gP.rotation.x=rx;gA.rotation.y=lerp(gA.rotation.y,ry,ks);gP.rotation.y=gA.rotation.y;
-  /* inversion: page floods white, particles turn dark */
-  var wb=sm(.30,.55,fp)*(1-m),inv=sm(.54,.62,fp)*(1-sm(0,.5,lw))*(1-openK);
+  /* the page stays dark throughout */
+  var wb=0,inv=0;
   uA.uInv.value=uP.uInv.value=inv;
   var base=Math.pow(Mx,.7)*(1+inv*.45);
-  uA.uSz.value=base*cl(sA/1.42,.3,1.4)*(1+.6*openK);uP.uSz.value=base*cl(sP/2.05,.3,1.4)*(ar&&ar.g==='pf'?1.6:1)*(1+.4*openK);
+  uA.uSz.value=base*cl(sA/1.42,.3,1.4)*(1+.6*openK);uP.uSz.value=base*cl(sP/2.05,.3,1.4)*(1+.25*cvW)*(ar&&ar.g==='pf'?1.6:1)*(1+.4*openK);
   matA.blending=matP.blending=inv>.5?T.NormalBlending:T.AdditiveBlending;
-  document.documentElement.classList.toggle('lt',wb>.5);
-  /* camera: drops level as the orb floods; swings round when a result is chosen */
+  /* camera: drops level as the curve forms; swings round when a result is chosen */
   var flat=Math.max(m,sm(.15,.6,T1)),selK=(openI>=0&&bw>.5)?1:0;
   az0=lerp(az0,selK*((openI%2)?-.18:.18),reduce?1:1-Math.exp(-dt/.6));
   var az=(reduce?0:.35*Math.sin(t*.08)*(1-flat))+az0,dz=8.2-1.4*T1*(1-e2);
@@ -822,16 +1034,16 @@ function frame(){
   /* view offset puts the orb's centre on its slot */
   camera.clearViewOffset();camera.updateProjectionMatrix();camera.updateMatrixWorld();
   tproj.set(0,0,0).project(camera);var cx0=(tproj.x*.5+.5)*vw,cy0=(-tproj.y*.5+.5)*vh;
-  var hk=(1-T1)*(1-m),bk=e2*(1-m);
-  var dx=(heroX-cx0)*hk+(slotP.x-cx0)*(bk+m),dy=(heroY-cy0)*hk+(slotP.y-cy0)*(bk+m);
+  var hk=(1-T1)*(1-m),ck2=T1*(1-e2)*(1-m),bk=e2*(1-m),cvx=vw/2,cvy=vh*(vw<760?.7:.62);
+  var dx=(heroX-cx0)*hk+(cvx-cx0)*ck2+(slotP.x-cx0)*(bk+m),dy=(heroY-cy0)*hk+(cvy-cy0)*ck2+(slotP.y-cy0)*(bk+m);
   var kk2=reduce?1:1-Math.exp(-dt/(hovI>=0&&bw>.5?.22:.35));ox=lerp(ox,dx,kk2);oy=lerp(oy,dy,kk2);
   if(Math.abs(ox)+Math.abs(oy)>.5)camera.setViewOffset(vw,vh,-ox,-oy,vw,vh);
   camera.updateProjectionMatrix();
   var tone=m,d0=lerp(4,10,tone),d1=lerp(5,22,tone),d2=lerp(10,36,tone);
   bg.style.background='rgb('+Math.round(lerp(d0,243,wb))+','+Math.round(lerp(d1,245,wb))+','+Math.round(lerp(d2,248,wb))+')';
-  var pre=cl((vh-rf.top)/vh,0,1),fin=sm(.35,.8,pre),fa=fin*(1-sm(.30,.44,fp));
-  flEl.style.opacity=fa.toFixed(2);flEl.style.transform='translateY('+((1-fin)*28).toFixed(1)+'px) scale('+(1+sm(.2,.5,fp)*.1).toFixed(3)+')';
-  /* result dots orbit the hero orb, then fade as it floods */
+  var fin=sm(.35,.8,pre),fa=fin*(1-sm(.5,.62,fp));
+  flEl.style.opacity=fa.toFixed(2);flEl.style.transform='translateY('+((1-fin)*28).toFixed(1)+'px) scale('+(1+sm(.1,.5,fp)*.04).toFixed(3)+')';
+  /* result dots orbit the hero orb, then fade as the curve forms */
   var satV=(1-cl(T1*2.5,0,1))*(1-m),Rr=1.75*sP/2.05;
   SAT.forEach(function(sp,i){var an=(reduce?0:t*.18)+i*Math.PI*2/SAT.length;
     sp.position.set(posP.x+Math.cos(an)*Rr,posP.y+Math.sin(i*1.7+(reduce?0:t*.5))*.08,posP.z+Math.sin(an)*Rr);
@@ -841,6 +1053,14 @@ function frame(){
 }
 
 frame();
+})();
+
+/* contact email: assembled here so the full address never sits in the page source */
+(function(){var e=document.getElementById('eml'),b=document.getElementById('emlCopy'),ok=document.getElementById('emlOk');if(!e)return;
+ var a=e.getAttribute('data-u')+'@'+e.getAttribute('data-d');e.textContent=a;
+ function sel(){var r=document.createRange();r.selectNodeContents(e);var w=getSelection();w.removeAllRanges();w.addRange(r);}
+ b.addEventListener('click',function(){var done=function(){b.textContent='Copied';ok.textContent='Email copied to your clipboard.';setTimeout(function(){b.textContent='Copy email';ok.textContent='';},2500)};
+  try{navigator.clipboard.writeText(a).then(done,function(){sel();ok.textContent='Selected. Press Ctrl or Cmd + C to copy.'})}catch(x){sel();ok.textContent='Selected. Press Ctrl or Cmd + C to copy.'}});
 })();
 </script>
 </body></html>
