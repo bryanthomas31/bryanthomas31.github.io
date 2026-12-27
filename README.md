@@ -2,7 +2,7 @@
 
 Live at **[bryanmthomas.com](https://bryanmthomas.com)**.
 
-A scroll-driven portfolio for a performance marketing lead. A particle orb opens the page, unwinds into a rising returns curve and settles beside six brand case studies and the AI tools I build. Each one opens a full page with the challenge, my role, what I did and how it was measured, while the orb re-forms into a matching shape.
+A scroll-driven portfolio for a performance marketing lead. A particle orb opens the page, unwinds into a rising returns curve and settles beside selected brand case studies and the AI tools I build. Each one opens a full page with the challenge, my role, what I did and how it was measured, while the orb re-forms into a matching shape.
 
 ## How it is built
 

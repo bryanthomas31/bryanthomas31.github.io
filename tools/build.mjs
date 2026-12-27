@@ -83,7 +83,7 @@ idx = idx.slice(0, ci) +
   '<style>body{margin:0;font-size:14px;font-family:system-ui,-apple-system,sans-serif}[hidden]{display:none!important}img{max-width:100%}</style>\n' +
   headTags({
     title: 'Bryan Thomas Portfolio',
-    desc: 'Bryan Thomas, Head of Performance Marketing & AI at FRASER in Berlin. 10+ years of paid media: six brand case studies and the AI tools he builds, with how each result was measured.',
+    desc: 'Bryan Thomas, Head of Performance Marketing & AI at FRASER in Berlin. 10+ years of paid media: selected brand case studies and the AI tools he builds, with how each result was measured.',
     canon: BASE + '/'
   }) + idx.slice(cj);
 
