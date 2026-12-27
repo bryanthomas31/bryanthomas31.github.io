@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 #bg{position:fixed;inset:0;z-index:-1;background:var(--bg)}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;display:none}
-.gl #gl{display:block}
+.gl #gl,.glm #gl{display:block}
 .page{position:relative;z-index:2}
 .prog{position:fixed;left:0;top:0;bottom:0;width:2px;z-index:25;background:#ffffff0a}
 .prog i{display:block;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0)}
@@ -188,6 +188,7 @@ html.caseon,html.caseon body{overflow:hidden}
 .crole{margin:26px 0 0;color:var(--ink2);font-size:15px}
 .cvis{height:min(62vh,560px);border-radius:14px;border:1px solid var(--rule);background:radial-gradient(110% 90% at 50% 45%,#121a2e,#05080f 72%)}
 html:not(.gl) .cvis{display:none}
+html.glm .cvis{display:block;height:min(40vh,320px);background:none}
 .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;margin:0;padding:26px 0;border-block:1px solid var(--rule)}
 .glance dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .glance dd{margin:6px 0 0;line-height:1.45}
@@ -301,7 +302,7 @@ footer{padding-block:32px}
 }
 /* phone hero orb */
 .morb{display:none}
-.morb.on{display:block;width:100%;height:clamp(240px,34vh,320px);margin:8px 0 -8px;pointer-events:none}
+.glm .morb,.morb.on{display:block;width:100%;height:clamp(240px,34vh,320px);margin:8px 0 -8px;pointer-events:none}
 .pn-only{display:none}
 /* folds: open everywhere, closable on phones only */
 .how details>summary{list-style:none;cursor:default}
@@ -799,9 +800,9 @@ addEventListener('scroll',chrome,{passive:true});chrome();
 
 /* ---------- WebGL ---------- */
 var ok=false;
-try{if(window.THREE&&!narrow){var tc=document.createElement('canvas');ok=!!(tc.getContext('webgl')||tc.getContext('experimental-webgl'))}}catch(e){ok=false}
+try{if(window.THREE){var tc=document.createElement('canvas');ok=!!(tc.getContext('webgl')||tc.getContext('experimental-webgl'))}}catch(e){ok=false}
 if(!ok)return;
-document.documentElement.classList.add('gl');stage.classList.add('gl');document.querySelector('.page').classList.add('gl');
+if(narrow)document.documentElement.classList.add('glm');else{document.documentElement.classList.add('gl');stage.classList.add('gl');document.querySelector('.page').classList.add('gl');}
 /* autoplay: scrolling down into the transition plays it out in full at its own pace, whatever the scroll speed.
    Input is held for the ~3s it runs; a click or Esc skips to the board. Nav links jump straight past it. */
 var flipPlay=null,flipDone=false,navSkip=0,lastY=scrollY;
@@ -813,7 +814,7 @@ function skipKey(e){if(!flipPlay)return;if(e.key==='Escape'||e.key==='Enter'){fl
   if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)>=0)e.preventDefault()}
 function flipEnd(skip){if(!flipPlay)return;var b=flipPlay.b;flipPlay=null;flipDone=true;jump(b);lastY=scrollY;document.documentElement.classList.remove('playing')}
 function flipGo(){
-  if(flipPlay||reduce)return;
+  if(flipPlay||reduce||narrow)return;
   var a=flipStart(),pin=flipEl.offsetTop,b=boardTop();if(b<=a)return;
   document.documentElement.classList.add('playing');jump(a);
   /* line rises in, the returns curve draws under it, then it gathers into the board */
@@ -838,7 +839,7 @@ addEventListener('scroll',function(){
   }
   lastY=scrollY;
 },{passive:true});
-document.getElementById('moreLink').addEventListener('click',function(e){e.preventDefault();if(reduce||flipDone){board.scrollIntoView({behavior:reduce?'auto':'smooth'});return}flipGo()});
+document.getElementById('moreLink').addEventListener('click',function(e){e.preventDefault();if(reduce||flipDone||narrow){board.scrollIntoView({behavior:reduce?'auto':'smooth'});return}flipGo()});
 
 var T=THREE,renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
 renderer.setClearColor(0x000000,0);
@@ -885,7 +886,7 @@ function glow(stops){var c=document.createElement('canvas');c.width=c.height=128
 var dotTex=glow([[0,'rgba(255,255,255,1)'],[.25,'rgba(255,255,255,.7)'],[1,'rgba(255,255,255,0)']]);
 
 /* ---- AI particle set: 7 formations (platform, bot, connectors, creative tiles, time, brain, video) ---- */
-var N=7000,K=7;
+var N=narrow?2400:7000,K=7;
 var P=new Float32Array(N*3),TA=[];for(var q0=0;q0<K;q0++)TA.push(new Float32Array(N*3));
 var SUB=new Float32Array(N),SEED=new Float32Array(N),SIZE=new Float32Array(N),FLAG=new Float32Array(N),GRP=new Float32Array(N);
 var gx=[],gy=[],gz=[],ge=[];
@@ -942,7 +943,7 @@ function sc2(poly,k){return poly.map(function(v){return [v[0]*k,v[1]*k]})}
 var BOT=[[-.38,-.9],[.38,-.9],[.38,.15],[.13,.45],[.13,.95],[.17,.95],[.17,1.1],[-.17,1.1],[-.17,.95],[-.13,.95],[-.13,.45],[-.38,.15]],BOTB=[-.4,-.9,.4,1.1];
 var SHK=.78,SHIP=[[[-1.25,-.35],[1.45,-.35],[1.1,-.72],[-1,-.72]],rect(-.9,-.35,.9,0),rect(-.7,0,.6,.3),rect(-.4,.3,.4,.55),rect(.08,.55,.3,.82)].map(function(q){return sc2(q,SHK)}),SHW=[.3,.25,.2,.15,.1];
 var HEXR=.38,HEXC=[-1.06,0,1.06];
-var N2=6000,K2=9,CW=3.2;
+var N2=narrow?2400:6000,K2=9,CW=3.2;
 function cvJ(t){return -.8+1.65*Math.pow(t,1.6)+.07*Math.sin(t*17)+.035*Math.sin(t*41)}
 var P2=new Float32Array(N2*3),TB=[];for(var q1=0;q1<K2;q1++)TB.push(new Float32Array(N2*3));
 var SUB2=new Float32Array(N2),SEED2=new Float32Array(N2),SIZE2=new Float32Array(N2),FLAG2=new Float32Array(N2),GRP2=new Float32Array(N2);
@@ -1030,7 +1031,7 @@ document.documentElement.addEventListener('mouseleave',function(){mx=my=0});
 var baseF=35;
 function resize(){
   var w=innerWidth,h=innerHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,narrow?1.5:2));renderer.setSize(w,h,false);
   camera.aspect=w/h;baseF=w<900?44:35;camera.fov=baseF;camera.updateProjectionMatrix();
   var sc=h*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360));uA.uScale.value=sc;uP.uScale.value=sc;
 }
@@ -1101,6 +1102,7 @@ function frame(){
   var inExp=re.top<vh*.5&&re.bottom>vh*.5,ep=cl(-re.top/Math.max(1,re.height-vh),0,1),stopI=Math.min(4,Math.floor(ep*5));
   if(inExp)setStop(stopI);
   if(intro<1){intro=reduce?1:Math.min(1,intro+dt/2.6);var e=ease(intro);uA.uIntro.value=e;uP.uIntro.value=e;canvas.style.filter=intro<1?'blur('+((1-e)*22).toFixed(1)+'px)':'none';canvas.style.opacity=e}
+  if(narrow){phoneFrame(dt,t,vw,vh);return}
   /* flip: the orb unwinds into a returns curve (C) that draws left to right (D), then e2 gathers it on the board */
   var pre=cl((vh-rf.top)/vh,0,1),T1=reduce?0:sm(0,1,cl(hp*.3+pre*.7,0,1)),e2=sm(.56,.95,fp),Mx=1;
   var D=reduce?1:sm(.5,1,pre)*.25+sm(0,.45,fp)*.75;uP.uDraw.value=D;
@@ -1180,6 +1182,53 @@ function frame(){
   renderer.render(scene,camera);
 }
 
+/* phone: the orb stays with the page. It sits in the hero, then drifts to the side behind the text,
+   takes the shape of the case or tool in view, and a role shape in the experience list. */
+var mob=document.getElementById('morb'),stopList=[].slice.call(document.querySelectorAll('.stop')),phSat=1;
+function phoneFrame(dt,t,vw,vh){
+  var ppu=vh/(2*Math.tan(camera.fov*Math.PI/360)*Math.max(1,camPos.distanceTo(tgt)));
+  var mr=mob.getBoundingClientRect(),slot,act=-1,ex=-1,op=.4,hero=false;
+  if(caseI>=0){var cv=document.getElementById('cVis'),v=cv?cv.getBoundingClientRect():null;act=caseI;op=1;
+    slot=(v&&v.width>40)?{x:(v.left+v.right)/2,y:(v.top+v.bottom)/2,px:Math.min(v.width,v.height)*.4}:{x:vw/2,y:-vh,px:80}}
+  else if(mr.height>0&&mr.bottom>vh*.18&&mr.top<vh){hero=true;op=1;slot={x:(mr.left+mr.right)/2,y:(mr.top+mr.bottom)/2,px:mr.height*.42}}
+  else{
+    slot={x:vw*.8,y:vh*.36,px:Math.min(vw*.3,130)};
+    for(var i=0;i<R.length;i++){var el=R[i].el;if(!el)continue;var r=el.getBoundingClientRect();if(r.top<vh*.6&&r.bottom>vh*.3){act=i;break}}
+    if(act<0)for(var j=0;j<stopList.length;j++){var q=stopList[j].getBoundingClientRect();if(q.top<vh*.6&&q.bottom>vh*.3){ex=Math.min(j,4);break}}
+    if(act>=0||ex>=0)op=.6;
+  }
+  var ar=act>=0?R[act]:null,k=reduce?1:1-Math.exp(-dt/.45);
+  for(var a0=0;a0<K;a0++){var tw=(ar&&ar.g==='ai'&&ar.shape===a0)?1:0;uA.uW.value[a0]+=(tw-uA.uW.value[a0])*k}
+  for(var p0=0;p0<8;p0++){var tw2=(ar&&ar.g==='pf'&&ar.shape===p0)?1:0;if(ex>=1&&p0>=4)tw2=(ex===p0-3)?1:0;uP.uW.value[p0]+=(tw2-uP.uW.value[p0])*k}
+  uP.uW.value[8]=0;uP.uDraw.value=1;
+  var tt=reduce?0:t;uA.uT.value=tt;uP.uT.value=tt;
+  if(!reduce)spin+=dt*.07*(ar?.25:1);uA.uSpin.value=spin;uP.uSpin.value=-spin*.8;
+  var px=slot.px,s1=px/(ppu*.72),s2=px/(ppu*.5),oa=op,opp=op;
+  if(ar&&ar.g==='pf'){s2=px/(ppu*1.25);oa=0}else if(ar&&ar.g==='ai'){s1=px/(ppu*1.6);opp=0}
+  else if(ex===0){s2=.58*px/(ppu*.5);oa=op*.6}else if(ex>0){s2=px/(ppu*1.3);oa=0}
+  var bob=reduce?0:Math.sin(t*.35)*.05,ks=reduce?1:1-Math.exp(-dt/.4);
+  tA.set(0,bob,0);tP.set(0,-bob,0);posA.lerp(tA,ks);posP.lerp(tP,ks);
+  sA=lerp(sA,s1,ks);sP=lerp(sP,s2,ks);opA=lerp(opA,oa,ks);opP=lerp(opP,opp,ks);
+  gA.position.copy(posA);gP.position.copy(posP);gA.scale.setScalar(sA);gP.scale.setScalar(sP);
+  uA.uOp.value=opA;uP.uOp.value=opP;uA.uInv.value=uP.uInv.value=0;
+  var ry=ar?(reduce?0:Math.sin(t*.4)*.25):0;gA.rotation.x=gP.rotation.x=0;gA.rotation.y=lerp(gA.rotation.y,ry,ks);gP.rotation.y=gA.rotation.y;
+  uA.uSz.value=cl(sA/1.42,.3,1.4);uP.uSz.value=cl(sP/2.05,.3,1.4)*(ar&&ar.g==='pf'?1.6:1);
+  canvas.style.zIndex=caseI>=0?41:1;
+  var flat=hero?0:1;camY=lerp(camY,lerp(2.6,.3,flat),reduce?1:1-Math.exp(-dt/.5));
+  var az=reduce?0:.35*Math.sin(t*.08)*(1-flat);want.set(Math.sin(az)*8.2,camY,Math.cos(az)*8.2);wantT.set(0,0,0);
+  var ck=reduce?1:1-Math.exp(-dt/.5);camPos.lerp(want,ck);tgt.lerp(wantT,ck);
+  camera.position.copy(camPos);camera.lookAt(tgt);
+  camera.clearViewOffset();camera.updateProjectionMatrix();camera.updateMatrixWorld();
+  tproj.set(0,0,0).project(camera);var cx0=(tproj.x*.5+.5)*vw,cy0=(-tproj.y*.5+.5)*vh;
+  var kk=reduce?1:1-Math.exp(-dt/.35);ox=lerp(ox,slot.x-cx0,kk);oy=lerp(oy,slot.y-cy0,kk);
+  if(Math.abs(ox)+Math.abs(oy)>.5)camera.setViewOffset(vw,vh,-ox,-oy,vw,vh);camera.updateProjectionMatrix();
+  phSat=lerp(phSat,hero?1:0,ks);var Rr=1.75*sP/2.05;
+  SAT.forEach(function(sp,i){var an=(reduce?0:t*.18)+i*Math.PI*2/SAT.length;
+    sp.position.set(posP.x+Math.cos(an)*Rr,posP.y+Math.sin(i*1.7+(reduce?0:t*.5))*.08,posP.z+Math.sin(an)*Rr);
+    var z=.13*sP/2.05;sp.scale.set(z,z,1);sp.material.opacity=phSat*(.55+.2*Math.sin((reduce?0:t*2)+i));sp.visible=phSat>.01});
+  renderer.render(scene,camera);
+}
+
 frame();
 })();
 
@@ -1197,7 +1246,7 @@ frame();
 
 /* phone hero orb: a lighter version of the desktop orb, hero only, paused when off screen */
 (function(){
-  if(!window.THREE||!window.matchMedia('(max-width: 639px)').matches)return;
+  if(!window.THREE||!window.matchMedia('(max-width: 639px)').matches||document.documentElement.classList.contains('glm'))return;
   var cv=document.getElementById('morb');if(!cv)return;
   var T=THREE,ren;
   try{ren=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'low-power'})}catch(e){return}
