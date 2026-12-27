@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BASE = 'https://bryanthomas31.github.io';
+const BASE = 'https://bryanmthomas.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bryanmthomas/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = fs.readFileSync(process.argv[2], 'utf8');
