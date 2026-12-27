@@ -112,6 +112,13 @@ a{color:inherit;text-decoration:none}
 .gsub{margin:-4px 0 14px;max-width:40em;color:var(--ink2);font-size:15px}
 .glab.ai2{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule)}
 .glab.ai2 .mono:first-child{color:var(--accent)}
+.aih{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,34px);line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.row.sm{padding:22px 10px}
+.row.sm .ix{padding-top:8px}
+.row.sm .b{font-size:clamp(22px,2vw,28px)}
+.row.sm .hk{margin-top:8px}
+.row.sm .n{font-size:clamp(26px,2.4vw,32px);color:var(--accent)}
+.row.sm .vc{margin-top:10px}
 .panel .pjb{border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:12px}
 .panel .pjb h3{margin:0;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35}
 .panel .pjb .pjn{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1;color:var(--warm);margin-right:8px;font-variant-numeric:tabular-nums}
@@ -158,6 +165,9 @@ a{color:inherit;text-decoration:none}
   .row .vc i{font-size:20px;color:var(--ink2)}
   .row .nl{grid-column:1/-1;grid-row:2;margin:6px 0 0;max-width:none;font-size:14px}
   .row .b{grid-column:1/-1;grid-row:3;margin-top:14px;font-size:24px}
+  .row.sm{padding:18px 4px 20px}
+  .row.sm .n{font-size:30px;color:var(--accent)}
+  .row.sm .b{font-size:20px;margin-top:10px}
   .row .mt{grid-column:1/-1;grid-row:4;margin-top:6px}
 }
 /* case page */
@@ -365,9 +375,9 @@ footer{padding-block:32px}
     <div class="cards-wrap">
       <div class="glab" id="labPF"><span class="mono">Case studies</span><span class="mono" id="cntPF"></span></div>
       <ol class="idx" id="gridPF"></ol>
-      <div class="glab ai2" id="labAI"><span class="mono">What I build with AI</span><span class="mono" id="cntAI"></span></div>
+      <div class="glab ai2" id="labAI"><h3 class="aih">What I build with AI</h3></div>
       <p class="gsub">Internal tools I designed and built at FRASER, so a small team can run more accounts well.</p>
-      <div class="grid ai" id="gridAI"></div>
+      <ol class="idx ai" id="gridAI"></ol>
     </div>
   </div>
 </section>
@@ -535,7 +545,7 @@ var R=[
    res:'The client approved the plan and the agency’s scope, and called the plan <b>“sharp and clearly argued”</b>.',
    viz:[{t:'stat',items:[['7 figures','brand plan'],['2','markets'],['5','channels, incl. a Spotify test'],['Approved','plan and scope']]}],
    meas:'Kantar brand lift is built into the plan.'}]},
- {id:'launch',g:'ai',t:'Campaign launch workflow',slug:'campaign-launch',
+ {id:'launch',g:'ai',hook:'Claude reads the media plan and builds the campaigns, ready for review.',t:'Campaign launch workflow',slug:'campaign-launch',
   sum:'Claude reads the media plan and builds the campaigns. Setup including QA went from 2–3 days to 6–8 hours, and it is now the standard way campaigns are set up.',
   glance:[['Built for','FRASER performance team'],['Tools','Claude, MCP, custom connectors'],['Platforms','Meta, Google Ads'],['Status','*Standard setup* since 2026']],
   pj:[{role:['Built','Designed and set up the launch workflow and its custom tools.'],
@@ -548,7 +558,7 @@ var R=[
   sit:'Large multi-channel campaigns took a long time to set up by hand, and every name, setting and asset had to match the media plan exactly.',
   did:'Claude takes the media plan, the naming conventions and links to the ad assets, then builds and launches the campaigns. MCP and custom MCP tools connect it to Meta and Google Ads. On Google Ads the custom tools cover every campaign type: Search, Performance Max, Demand Gen and YouTube.',
   res:'Setup including QA went from <b>2–3 days to a day or less</b>, with campaigns of <b>150+ ads</b> set up in one go to the agreed naming conventions. It is now the <b>standard setup</b> for every campaign the platform tools support.',scope:'Meta · Google Search, Performance Max, Demand Gen and YouTube'},
- {id:'mcp',g:'ai',t:'Custom ad-platform connectors',slug:'custom-mcp',
+ {id:'mcp',g:'ai',lm:'ad platforms connected, built from their API docs',hook:'Connectors I built so Claude can create every Google Ads campaign type, safely.',t:'Custom ad-platform connectors',slug:'custom-mcp',
   sum:'Four MCP connectors I built from API documentation in Claude Code, so the team can read and change ad accounts from Claude, safely.',
   glance:[['Built for','FRASER performance team'],['Built with','Claude Code, platform APIs'],['Platforms','Google Ads, Microsoft Ads, Outbrain, Spotify'],['Safeguards','*Preview, then confirm*; budget change caps']],
   pj:[{role:['Built','Designed and built the connectors myself, from scratch.'],
@@ -560,7 +570,7 @@ var R=[
   sit:'Standard connectors could not create every Google Ads campaign type, so a full media plan could not be launched from Claude.',
   did:'Built custom MCP servers in Claude Code that let Claude create and manage Search, Performance Max, Demand Gen and YouTube campaigns, and connected them alongside Meta through MCP.',
   res:'They power the <b>campaign launch workflow</b>: setup including QA in a day or less instead of 2–3 days, with 150+ ads set up in one go.',scope:'Google Search, Performance Max, Demand Gen and YouTube · Meta'},
- {id:'frames',g:'ai',t:'Localisation pipeline',slug:'localisation',
+ {id:'frames',g:'ai',hook:'Designers make the English masters. Claude builds every language version.',t:'Localisation pipeline',slug:'localisation',
   sum:'A Claude and Figma pipeline that turned 168 English masters into about 2,350 ads in 14 languages in under 25 hours, against about 6 days by hand.',
   glance:[['Client','Global kitchenware brand'],['Tools','Claude, Figma'],['Scope','14 languages · Meta and Pinterest'],['Status','*Now the standard* for localised campaigns']],
   pj:[{role:['Built','Designed and built the pipeline.'],
@@ -573,7 +583,7 @@ var R=[
   sit:'A Black Friday campaign needed every ad in 14 languages. Designers rebuilt each frame by hand.',
   did:'A Claude and Figma pipeline: designers make English masters and Claude builds every language version in the same file, with line-break and sizing rules, channel safe zones and a visual review that logs every change.',
   res:'About <b>2,350 frames</b> in 14 languages from 168 English masters, in under 25 hours including setup. It is now the <b>standard way localised campaigns are produced</b>, replacing frame-by-frame rebuilds.',scope:'14 languages · Meta and Pinterest'},
- {id:'bot',g:'ai',t:'Slack performance analyst',slug:'slack-analyst',
+ {id:'bot',g:'ai',hook:'Watches every account daily and speaks up when something is off.',t:'Slack performance analyst',slug:'slack-analyst',
   sum:'A paid media analyst that lives in Slack. It replaced the daily manual campaign check and has run every day since June 2026.',
   glance:[['Built for','FRASER performance team'],['Platforms','Google Ads, Meta, Microsoft Ads, GA4'],['Lives in','Slack'],['Status','*Running daily* since June 2026']],
   pj:[{role:['Built','Designed and built it for the performance team.'],
@@ -585,7 +595,7 @@ var R=[
   sit:'Paid media was watched by hand, so stalls and anomalies were caught late.',
   did:'A paid media analyst that works inside Slack. It posts a Monday briefing, a daily pulse only when something is off, and anomaly alerts. It answers the team\'s questions, and builds dashboards and decks as Claude artifacts.',
   res:'Campaigns are watched around the clock and problems are flagged early.',scope:'Google Ads, Meta, Microsoft Ads and GA4'},
- {id:'time',g:'ai',t:'Self-drafting timesheets',slug:'timesheets',
+ {id:'time',g:'ai',hook:'Drafts each person\u2019s timesheet for them to review and approve.',t:'Self-drafting timesheets',slug:'timesheets',
   sum:'A Claude plugin that drafts each person\u2019s timesheet for them to approve. Released to the whole agency in October 2026.',
   glance:[['Built for','Every FRASER employee'],['Tool','Claude plugin'],['Privacy','Activity data stays on each person\u2019s machine'],['Status','*Agency-wide* since October 2026']],
   pj:[{role:['Built','Designed and built the plugin.'],
@@ -596,7 +606,7 @@ var R=[
   sit:'Manual timesheets were tedious, late and inaccurate, which affects billing.',
   did:'Drafts each person\'s timesheet from computer activity, Slack, calendar and booking history. Nothing is saved until they approve it, and activity data stays on their own machine.',
   res:'Released to the whole agency in October 2026. People now review and approve instead of filling in.',scope:'Every FRASER employee'},
- {id:'migr',g:'ai',t:'Claude rollout',slug:'claude-rollout',
+ {id:'migr',g:'ai',hook:'Moved the agency off a reseller layer onto Claude, with training for everyone.',t:'Claude rollout',slug:'claude-rollout',
   sum:'Led FRASER\u2019s move to Claude as its main AI platform, with access, onboarding and training for every employee.',
   glance:[['Organisation','FRASER, agency-wide'],['Scope','Platform decision, rollout and training'],['Switch-off','Old platform off on 11 June 2026'],['Status','*Base* for every tool here']],
   pj:[{role:['Led','Led the platform decision and the rollout.'],
@@ -642,7 +652,12 @@ R.forEach(function(r,i){
     var np=r.pj.length;
     b.innerHTML='<span class="b">'+esc(r.c)+'</span><span class="go" aria-hidden="true">→</span><span class="k">'+esc(r.sec)+' · '+esc(r.y)+'</span><span class="n'+(r.n.length>5?' lng':'')+'">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="ln">'+esc(r.ln)+'</span><span class="pj">'+(np>1?np+' projects':'Case study')+'</span>';
   }else{
-    b.innerHTML='<span class="k">'+esc(r.k)+'</span><span class="go" aria-hidden="true">→</span><span class="n">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="c">'+esc(r.c)+(r.y?' · '+esc(r.y):'')+'</span><span class="ch">'+esc(r.ch)+'</span>';
+    var li2=document.createElement('li');b.className='row sm';var k2=R.filter(function(x,j){return x.g==='ai'&&j<=i}).length;
+    b.innerHTML='<span class="ix">'+(k2<10?'0':'')+k2+'</span><span><span class="b">'+esc(r.t)+'</span><span class="mt">'+esc(r.k.replace(/^AI · /,''))+' · '+esc(r.c)+(r.y?' · '+esc(r.y):'')+'</span><span class="hk">'+esc(r.hook)+'</span></span><span class="rt"><span class="n">'+esc(r.n)+'</span><span class="nl">'+esc(r.lm||r.m)+'</span></span><span class="vc">View tool <i aria-hidden="true">→</i></span>';
+    b.addEventListener('click',function(){openCase(i,b)});
+    b.addEventListener('mouseenter',function(){hovI=i});b.addEventListener('mouseleave',function(){if(hovI===i)hovI=-1});
+    b.addEventListener('focus',function(){hovI=i});b.addEventListener('blur',function(){if(hovI===i)hovI=-1});
+    li2.appendChild(b);gridAI.appendChild(li2);r.el=b;return;
   }
   b.removeAttribute('aria-haspopup');b.addEventListener('click',function(){openCase(i,b)});
   b.addEventListener('mouseenter',function(){hovI=i});b.addEventListener('mouseleave',function(){if(hovI===i)hovI=-1});
@@ -650,7 +665,7 @@ R.forEach(function(r,i){
   (r.g==='ai'?gridAI:gridPF).appendChild(b);r.el=b;
 });
 var nPF=R.filter(function(r){return r.g==='pf'}).length,nAI=R.length-nPF;
-document.getElementById('cntAI').textContent=nAI+' tools';
+
 /* hero: selected work, each name opens its case study */
 var workList=document.getElementById('workList');
 if(workList)R.forEach(function(r,i){if(r.g!=='pf')return;
