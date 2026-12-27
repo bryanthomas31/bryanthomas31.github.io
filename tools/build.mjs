@@ -64,6 +64,7 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 function headTags({ title, desc, canon, extraLD }) {
   return `<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
