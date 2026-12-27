@@ -339,7 +339,7 @@ footer{padding-block:32px}
     <div class="stops" id="stops">
       <article class="stop job"><div class="jh"><h3>FRASER</h3><span class="mono">Berlin · 2026 – now</span></div>
         <div class="rl"><b>Head of Performance Marketing &amp; AI</b><span class="cur">Current</span></div>
-        <ul><li>Lead the department, its P&amp;L and a team of two, and the agency's AI programme. Report to the CEO.</li><li>Brand lift across four titles for a Swiss publisher group, an 11-country audit for a global kitchenware brand, and an approved 2027 plan for a European consumer brand.</li><li>Built the agency's AI campaign launch workflow and custom MCP servers: campaign setup including QA cut from 2–3 days to a day or less.</li></ul></article>
+        <ul><li>Lead the department, its P&amp;L and a team of two, and the agency's AI programme. Report to the CEO.</li><li>Brand lift across four titles for a Swiss publisher group, an 11-country audit for a global kitchenware brand, and an approved 2027 plan for a European consumer brand.</li><li>Built the agency's AI campaign launch workflow and custom MCP servers: campaign setup including QA cut from 2–3 days to 6–8 hours.</li></ul></article>
       <article class="stop job"><div class="jh"><h3>FRASER</h3><span class="mono">Zurich · 2024 – 2025</span></div>
         <div class="rl"><b>Senior Digital Campaign Manager</b></div>
         <ul><li>Performance lead embedded in a leading Swiss bank's digital team, on campaigns of up to seven figures each.</li><li>Turned a campaign 18% behind KPI into one 5% above it, and cut cost per quality visit 70% in a four-month test.</li></ul></article>
@@ -464,32 +464,74 @@ var R=[
    res:'The client approved the plan and the agency’s scope, and called the plan <b>“sharp and clearly argued”</b>.',
    viz:[{t:'stat',items:[['7 figures','brand plan'],['2','markets'],['5','channels, incl. a Spotify test'],['Approved','plan and scope']]}],
    meas:'Kantar brand lift is built into the plan.'}]},
- {id:'launch',g:'ai',k:'AI · Activation · Now the standard',n:'≤ 1 day',m:'campaign setup and QA, down from 2–3 days',c:'FRASER',y:'2026',ch:'Claude · MCP · Meta · Google Ads',shape:0,
+ {id:'launch',g:'ai',t:'Campaign launch workflow',slug:'campaign-launch',
+  sum:'Claude reads the media plan and builds the campaigns. Setup including QA went from 2–3 days to 6–8 hours, and it is now the standard way campaigns are set up.',
+  glance:[['Built for','FRASER performance team'],['Tools','Claude, MCP, custom connectors'],['Platforms','Meta, Google Ads'],['Status','*Standard setup* since 2026']],
+  pj:[{role:['Built','Designed and set up the launch workflow and its custom tools.'],
+   steps:['Claude takes the media plan, the naming conventions and links to the ad assets.','It builds every campaign, ad set and ad to those conventions, ready for review.','A QA pass checks names, settings and assets against the plan before launch.','On Google Ads, custom connectors cover Search, Performance Max, Demand Gen and YouTube; Meta runs through MCP.'],
+   res:'Setup including QA went from <b>2–3 days to 6–8 hours</b>, with campaigns of <b>150+ ads</b> set up in one go. It is now the <b>standard setup</b> for every campaign the platform tools support, and is being merged into the Slack analyst so campaigns can be launched from Slack.',
+   viz:[{t:'stat',items:[['6–8 h','setup and QA, was 2–3 days'],['150+','ads in a single launch'],['4','campaign types on Google Ads'],['Standard','for supported platforms']]}],
+   meas:'Setup time compared with the team\u2019s usual manual build and QA for campaigns of similar size.'}],
+  k:'AI · Activation · Now the standard',n:'6–8 h',m:'campaign setup and QA, down from 2–3 days',c:'FRASER',y:'2026',ch:'Claude · MCP · Meta · Google Ads',shape:0,
   role:['Built','Designed and set up the launch workflow and its custom tools.'],
   sit:'Large multi-channel campaigns took a long time to set up by hand, and every name, setting and asset had to match the media plan exactly.',
   did:'Claude takes the media plan, the naming conventions and links to the ad assets, then builds and launches the campaigns. MCP and custom MCP tools connect it to Meta and Google Ads. On Google Ads the custom tools cover every campaign type: Search, Performance Max, Demand Gen and YouTube.',
   res:'Setup including QA went from <b>2–3 days to a day or less</b>, with campaigns of <b>150+ ads</b> set up in one go to the agreed naming conventions. It is now the <b>standard setup</b> for every campaign the platform tools support.',scope:'Meta · Google Search, Performance Max, Demand Gen and YouTube'},
- {id:'mcp',g:'ai',k:'AI · Engineering · Built from scratch',n:'Custom MCPs',m:'servers that give Claude full control of Google Ads',c:'FRASER',y:'2026',ch:'Claude Code · MCP · Google Ads API',shape:2,
+ {id:'mcp',g:'ai',t:'Custom ad-platform connectors',slug:'custom-mcp',
+  sum:'Four MCP connectors I built from API documentation in Claude Code, so the team can read and change ad accounts from Claude, safely.',
+  glance:[['Built for','FRASER performance team'],['Built with','Claude Code, platform APIs'],['Platforms','Google Ads, Microsoft Ads, Outbrain, Spotify'],['Safeguards','*Preview, then confirm*; budget change caps']],
+  pj:[{role:['Built','Designed and built the connectors myself, from scratch.'],
+   steps:['Read each platform\u2019s API documentation and built a connector for it in Claude Code.','Covered every Google Ads campaign type, including Search, Performance Max, Demand Gen and YouTube, which standard connectors could not create.','Made every change show a preview first and wait for confirmation.','Capped how far a budget can be changed in one step.'],
+   res:'The team can <b>read and change four ad platforms from Claude</b>. The connectors power the <b>campaign launch workflow</b>, which cut setup including QA from 2–3 days to 6–8 hours.',
+   viz:[{t:'stat',items:[['4','custom connectors'],['From scratch','built from API docs'],['Preview','before every change'],['Capped','budget changes']]}]}],
+  k:'AI · Engineering · Built from scratch',n:'4',m:'custom ad-platform connectors, built from scratch',c:'FRASER',y:'2026',ch:'Claude Code · Google · Microsoft · Outbrain · Spotify',shape:2,
   role:['Built','Designed and built the servers myself in Claude Code.'],
   sit:'Standard connectors could not create every Google Ads campaign type, so a full media plan could not be launched from Claude.',
   did:'Built custom MCP servers in Claude Code that let Claude create and manage Search, Performance Max, Demand Gen and YouTube campaigns, and connected them alongside Meta through MCP.',
   res:'They power the <b>campaign launch workflow</b>: setup including QA in a day or less instead of 2–3 days, with 150+ ads set up in one go.',scope:'Google Search, Performance Max, Demand Gen and YouTube · Meta'},
- {id:'frames',g:'ai',k:'AI · Production · Now the standard',n:'≈2,350',m:'localised frames in under 25 hours',c:'Global kitchenware brand',y:'2026',ch:'Claude · Figma',shape:3,
+ {id:'frames',g:'ai',t:'Localisation pipeline',slug:'localisation',
+  sum:'A Claude and Figma pipeline that turned 168 English masters into about 2,350 ads in 14 languages in under 25 hours, against about 6 days by hand.',
+  glance:[['Client','Global kitchenware brand'],['Tools','Claude, Figma'],['Scope','14 languages · Meta and Pinterest'],['Status','*Now the standard* for localised campaigns']],
+  pj:[{role:['Built','Designed and built the pipeline.'],
+   steps:['Designers make the English masters as usual.','Claude builds every language version in the same Figma file.','Line-break and sizing rules keep each language on layout, inside each channel\u2019s safe zones.','A visual review logs every change for the designers to check.'],
+   res:'About <b>2,350 frames</b> in 14 languages from 168 English masters, in <b>under 25 hours</b> including setup, against about 6 days by hand. It is now the <b>standard way localised campaigns are produced</b>.',
+   viz:[{t:'stat',items:[['≈2,350','localised frames'],['14','languages'],['<25 h','including setup'],['≈6 days','the same work by hand']]}],
+   meas:'Time logged from setup to final export, compared with the team\u2019s estimate for rebuilding the frames by hand.'}],
+  k:'AI · Production · Now the standard',n:'≈2,350',m:'localised frames in under 25 hours',c:'Global kitchenware brand',y:'2026',ch:'Claude · Figma',shape:3,
   role:['Built','Designed and built the pipeline.'],
   sit:'A Black Friday campaign needed every ad in 14 languages. Designers rebuilt each frame by hand.',
   did:'A Claude and Figma pipeline: designers make English masters and Claude builds every language version in the same file, with line-break and sizing rules, channel safe zones and a visual review that logs every change.',
   res:'About <b>2,350 frames</b> in 14 languages from 168 English masters, in under 25 hours including setup. It is now the <b>standard way localised campaigns are produced</b>, replacing frame-by-frame rebuilds.',scope:'14 languages · Meta and Pinterest'},
- {id:'bot',g:'ai',k:'AI · Performance',n:'Always on',m:'paid media analyst in Slack',c:'FRASER',y:'Live since Jun 2026',ch:'Google · Meta · Microsoft · GA4',shape:1,
+ {id:'bot',g:'ai',t:'Slack performance analyst',slug:'slack-analyst',
+  sum:'A paid media analyst that lives in Slack. It replaced the daily manual campaign check and has run every day since June 2026.',
+  glance:[['Built for','FRASER performance team'],['Platforms','Google Ads, Meta, Microsoft Ads, GA4'],['Lives in','Slack'],['Status','*Running daily* since June 2026']],
+  pj:[{role:['Built','Designed and built it for the performance team.'],
+   steps:['Posts a Monday briefing and a daily pulse that only speaks up when something is off.','Sends anomaly alerts and pacing checks across every connected account.','Answers the team\u2019s questions in Slack.','Builds dashboards and report decks as Claude artifacts on request.'],
+   res:'It <b>replaced the daily manual campaign check</b>. Campaigns are watched every day and problems are flagged early.',
+   viz:[{t:'stat',items:[['Daily','since June 2026'],['4','platforms watched'],['Alerts','anomalies and pacing'],['On demand','answers, dashboards, decks']]}]}],
+  k:'AI · Performance',n:'Always on',m:'paid media analyst in Slack',c:'FRASER',y:'Live since Jun 2026',ch:'Google · Meta · Microsoft · GA4',shape:1,
   role:['Built','Designed and built it for the performance team.'],
   sit:'Paid media was watched by hand, so stalls and anomalies were caught late.',
   did:'A paid media analyst that works inside Slack. It posts a Monday briefing, a daily pulse only when something is off, and anomaly alerts. It answers the team\'s questions, and builds dashboards and decks as Claude artifacts.',
   res:'Campaigns are watched around the clock and problems are flagged early.',scope:'Google Ads, Meta, Microsoft Ads and GA4'},
- {id:'time',g:'ai',k:'AI · Operations',n:'Agency-wide',m:'timesheets that draft themselves',c:'FRASER',y:'Since Oct 2026',ch:'Claude plugin',shape:4,
+ {id:'time',g:'ai',t:'Self-drafting timesheets',slug:'timesheets',
+  sum:'A Claude plugin that drafts each person\u2019s timesheet for them to approve. Released to the whole agency in October 2026.',
+  glance:[['Built for','Every FRASER employee'],['Tool','Claude plugin'],['Privacy','Activity data stays on each person\u2019s machine'],['Status','*Agency-wide* since October 2026']],
+  pj:[{role:['Built','Designed and built the plugin.'],
+   steps:['Drafts the timesheet from computer activity, Slack, calendar and booking history.','Shows the draft for the person to review and edit.','Saves nothing until they approve it.','Keeps activity data on their own machine.'],
+   res:'Released to the <b>whole agency</b> in October 2026. People now review and approve instead of filling in from memory.'}],
+  k:'AI · Operations',n:'Agency-wide',m:'timesheets that draft themselves',c:'FRASER',y:'Since Oct 2026',ch:'Claude plugin',shape:4,
   role:['Built','Designed and built the plugin.'],
   sit:'Manual timesheets were tedious, late and inaccurate, which affects billing.',
   did:'Drafts each person\'s timesheet from computer activity, Slack, calendar and booking history. Nothing is saved until they approve it, and activity data stays on their own machine.',
   res:'Released to the whole agency in October 2026. People now review and approve instead of filling in.',scope:'Every FRASER employee'},
- {id:'migr',g:'ai',k:'AI · Strategy',n:'Whole agency',m:'moved to Claude',c:'FRASER',y:'Jun 2026',ch:'Rollout · training',shape:0,
+ {id:'migr',g:'ai',t:'Claude rollout',slug:'claude-rollout',
+  sum:'Led FRASER\u2019s move to Claude as its main AI platform, with access, onboarding and training for every employee.',
+  glance:[['Organisation','FRASER, agency-wide'],['Scope','Platform decision, rollout and training'],['Switch-off','Old platform off on 11 June 2026'],['Status','*Base* for every tool here']],
+  pj:[{role:['Led','Led the platform decision and the rollout.'],
+   steps:['Made the case for moving off a reseller layer with slower features, weaker integrations and indirect privacy.','Rolled out Claude access to every employee.','Built an interactive onboarding, training paths and a knowledge base.','Switched the old platform off once everyone had moved.'],
+   res:'The <b>whole agency moved over</b> and the old platform was switched off on 11 June 2026. It is the base for every tool on this page.'}],
+  k:'AI · Strategy',n:'Whole agency',m:'moved to Claude',c:'FRASER',y:'Jun 2026',ch:'Rollout · training',shape:0,
   role:['Led','Led the platform decision and the rollout.'],
   sit:'FRASER ran AI through a reseller layer, with slower features, weaker integrations and an indirect privacy setup.',
   did:'Led the move to Claude as the main AI platform, with access for every employee, an interactive onboarding, training paths and a knowledge base.',
@@ -531,7 +573,7 @@ R.forEach(function(r,i){
   }else{
     b.innerHTML='<span class="k">'+esc(r.k)+'</span><span class="go" aria-hidden="true">→</span><span class="n">'+esc(r.n)+'</span><span class="m">'+esc(r.m)+'</span><span class="c">'+esc(r.c)+(r.y?' · '+esc(r.y):'')+'</span><span class="ch">'+esc(r.ch)+'</span>';
   }
-  b.addEventListener('click',function(){openR(i,b)});
+  b.removeAttribute('aria-haspopup');b.addEventListener('click',function(){openCase(i,b)});
   b.addEventListener('mouseenter',function(){hovI=i});b.addEventListener('mouseleave',function(){if(hovI===i)hovI=-1});
   b.addEventListener('focus',function(){hovI=i});b.addEventListener('blur',function(){if(hovI===i)hovI=-1});
   (r.g==='ai'?gridAI:gridPF).appendChild(b);r.el=b;
@@ -586,7 +628,7 @@ function step(d){var v=visible(),p=v.indexOf(openI);if(p<0)return;var n=v[(p+d+v
 
 /* ---------- case pages: full screen, one link each (#slug) ---------- */
 var caseEl=document.getElementById('case'),cBody=document.getElementById('cBody'),caseI=-1,caseFrom=null,caseObs=null,caseT=0;
-var PF=R.map(function(r,i){return i}).filter(function(i){return R[i].g==='pf'});
+var AIL=R.map(function(r,i){return i}).filter(function(i){return R[i].g==='ai'});var PF=R.map(function(r,i){return i}).filter(function(i){return R[i].g==='pf'});
 function fmt(v){return (v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',').replace(',','.')+'%'}
 function vizH(v){
   var h='<div class="vz">'+(v.h?'<h4>'+esc(v.h)+'</h4>':'');
@@ -610,22 +652,22 @@ function pjH(q,multi,k){
   return h+'</section>';
 }
 function caseHTML(i){
-  var r=R[i],p=PF.indexOf(i),pv=R[PF[(p-1+PF.length)%PF.length]],nx=R[PF[(p+1)%PF.length]],multi=r.pj.length>1;
-  var h='<header class="ccov"><div><div class="mono">'+esc(r.sec)+' · '+esc(r.y)+'</div><h1 id="cTitle">'+esc(r.c)+'</h1><p class="sum">'+esc(r.sum)+'</p>'+
-    '<div class="chead"><span class="n">'+esc(r.n)+'</span><span class="l">'+esc(r.m)+'</span></div><p class="crole"><span class="role">'+esc(r.role)+'</span></p></div><div class="cvis" id="cVis" aria-hidden="true"></div></header>';
+  var r=R[i],ai=r.g==='ai',L=ai?AIL:PF,p=L.indexOf(i),pi=L[(p-1+L.length)%L.length],ni=L[(p+1)%L.length],pv=R[pi],nx=R[ni],multi=r.pj.length>1,nm=function(x){return x.g==='ai'?x.t:x.c},wd=ai?'tool':'case';
+  var h='<header class="ccov"><div><div class="mono">'+esc(ai?r.k:r.sec)+' · '+esc(r.y)+'</div><h1 id="cTitle">'+esc(nm(r))+'</h1><p class="sum">'+esc(r.sum)+'</p>'+
+    '<div class="chead"><span class="n">'+esc(r.n)+'</span><span class="l">'+esc(r.m)+'</span></div><p class="crole"><span class="role">'+esc(ai?r.role[0]:r.role)+'</span></p></div><div class="cvis" id="cVis" aria-hidden="true"></div></header>';
   h+='<dl class="glance">'+r.glance.map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1]).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'</dd></div>'}).join('')+'</dl>';
   h+='<section class="cs"><div class="mono">The challenge</div><h2>Where it started</h2><p class="lead">'+esc(r.sit)+'</p></section>';
   r.pj.forEach(function(q,k){h+=pjH(q,multi,k)});
-  h+='<nav class="cnext" aria-label="More case studies"><button type="button" data-go="'+PF[(p-1+PF.length)%PF.length]+'"><span class="mono">← Previous case</span><b>'+esc(pv.c)+'</b></button><button type="button" data-go="'+PF[(p+1)%PF.length]+'"><span class="mono">Next case →</span><b>'+esc(nx.c)+'</b></button></nav>';
+  h+='<nav class="cnext" aria-label="More '+(ai?'AI tools':'case studies')+'"><button type="button" data-go="'+pi+'"><span class="mono">← Previous '+wd+'</span><b>'+esc(nm(pv))+'</b></button><button type="button" data-go="'+ni+'"><span class="mono">Next '+wd+' →</span><b>'+esc(nm(nx))+'</b></button></nav>';
   return h;
 }
 function openCase(i,from){
-  var r=R[i];if(!r||r.g!=='pf')return;
+  var r=R[i];if(!r||!r.pj)return;
   if(openI>=0)closeR(false);
   if(caseI<0){caseFrom=from||document.activeElement;navSkip=performance.now()+4000;
-    window.scrollTo({top:board.getBoundingClientRect().top+scrollY-64,left:0,behavior:'instant'})}
+    var br=board.getBoundingClientRect();if(br.top>innerHeight-80||br.bottom<80)window.scrollTo({top:br.top+scrollY-64,left:0,behavior:'instant'})}
   clearTimeout(caseT);caseI=i;cBody.innerHTML=caseHTML(i);
-  document.getElementById('cIdx').textContent=(PF.indexOf(i)+1)+' / '+PF.length;
+  var LL=r.g==='ai'?AIL:PF;document.getElementById('cIdx').textContent=(r.g==='ai'?'AI tool ':'')+(LL.indexOf(i)+1)+' / '+LL.length;
   caseEl.hidden=false;caseEl.scrollTop=0;document.documentElement.classList.add('caseon');
   void caseEl.offsetWidth;caseEl.classList.add('on');
   try{history.replaceState(null,'','#'+r.slug)}catch(e){}
