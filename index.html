@@ -749,7 +749,7 @@ function caseHTML(i){
   return h;
 }
 function openCase(i,from){
-  var r=R[i];if(!r||!r.pj)return;
+  var r=R[i];if(!r||!r.pj)return;var wasOpen=caseI>=0;
   if(openI>=0)closeR(false);
   if(caseI<0){caseFrom=from||document.activeElement;navSkip=performance.now()+4000;
     var br=board.getBoundingClientRect();if(br.top>innerHeight-80||br.bottom<80)window.scrollTo({top:br.top+scrollY-64,left:0,behavior:'instant'})}
@@ -757,7 +757,11 @@ function openCase(i,from){
   var LL=r.g==='ai'?AIL:PF;document.getElementById('cIdx').textContent=(r.g==='ai'?'AI tool ':'')+(LL.indexOf(i)+1)+' / '+LL.length;
   caseEl.hidden=false;caseEl.scrollTop=0;document.documentElement.classList.add('caseon');
   void caseEl.offsetWidth;caseEl.classList.add('on');
-  try{history.replaceState(null,'','#'+r.slug)}catch(e){}
+  /* opening a case adds one step to the browser history, so back (or a back swipe) returns to the list;
+     moving between cases replaces that step instead of stacking more */
+  try{if(popping)casePushed=!!(history.state&&history.state.c);
+    else if(!wasOpen){history.pushState({c:1},'','#'+r.slug);casePushed=true}
+    else history.replaceState(history.state,'','#'+r.slug)}catch(e){}
   cBody.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.go)})});
   if(caseObs)caseObs.disconnect();
   var vz=cBody.querySelectorAll('.vz');
@@ -768,13 +772,18 @@ function openCase(i,from){
 function closeCase(){
   if(caseI<0)return;caseI=-1;caseEl.classList.remove('on');document.documentElement.classList.remove('caseon');
   caseT=setTimeout(function(){caseEl.hidden=true;cBody.innerHTML=''},reduce?0:450);
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  try{if(!popping){if(casePushed){casePushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.search)}else casePushed=false}catch(e){}
   if(caseFrom&&caseFrom.focus)caseFrom.focus({preventScroll:true});
 }
 document.getElementById('cBack').addEventListener('click',closeCase);
 document.addEventListener('keydown',function(e){if(caseI>=0&&e.key==='Escape')closeCase()});
-function fromHash(){var h=(location.hash||'').slice(1),i=-1;R.forEach(function(r,j){if(r.slug&&r.slug===h)i=j});if(i>=0)openCase(i);else if(caseI>=0)closeCase()}
-addEventListener('hashchange',fromHash);setTimeout(fromHash,0);
+var popping=false,casePushed=false;
+function fromHash(){var h=(location.hash||'').slice(1),i=-1;R.forEach(function(r,j){if(r.slug&&r.slug===h)i=j});
+  if(i===caseI)return;popping=true;if(i>=0)openCase(i);else if(caseI>=0)closeCase();popping=false}
+addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);
+/* a shared case link opens over the list, with the list one step back in history */
+setTimeout(function(){var h=(location.hash||'').slice(1),i=-1;R.forEach(function(r,j){if(r.slug&&r.slug===h)i=j});
+  if(i<0)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openCase(i)},0);
 closeBtn.addEventListener('click',function(){closeR(true)});
 document.getElementById('pPrev').addEventListener('click',function(){step(-1)});
 document.getElementById('pNext').addEventListener('click',function(){step(1)});
